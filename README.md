@@ -43,6 +43,60 @@
 
 ## Agent 自我改进与 RSI (Agent Self-Improvement & RSI)
 
+- **LoopEngine: Recursive Self-Improvement of Generalist Robot Policies from Deployment Rollouts**
+  - **作者**：Bofang Jia, Runxu He, Xinyang Song, Fengyin Ke, Jingbo Gao, Qi Zhang, Wei Xiao, Zhenyu Wu, Haichao Liu, Haoqian Wang, Shizhe Zhang, Jingsong Liang, Yingqi Zheng, Peizhi Tang, Minghui Lin, Yuquan Xue, Xiaofeng Wang, Zheng Zhu, Wanhua Li, Ziwei Wang
+  - **来源**：arXiv:2612.06147（v1，2026-12-03）
+  - **链接**：[arXiv:2612.06147](https://arxiv.org/abs/2612.06147) | [PDF](https://arxiv.org/pdf/2612.06147) | [项目页](https://bofangjia.github.io/LoopEngine/) | [官方代码](https://github.com/BofangJia/LoopEngine)
+  - **描述**：针对部署中的通用机器人策略持续产生成功与失败混杂的 rollout、仅模仿成功轨迹收益有限而依赖价值模型或质量分数利用失败轨迹又噪声大且孤立评判的问题，提出递归后训练框架 LoopEngine：仅用二值任务结果，先模仿成功 rollout，再将每条失败 rollout 的任务结果与同组其他 rollout（含上一轮）比较来学习，从而在当前结果全部相同时仍能提供反馈；更新后的策略重新部署采集下一轮数据。在仿真基准与真实场景中，LoopEngine 在单任务与多任务操作设置下均持续提升策略性能。
+
+- **StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery**
+  - **作者**：Jingyang Lu, Jingwei Zhang, Jialin Yu, Ting Liu, Huang Xia, Ke Huang, Paul Zhou, Shawn Yang, Yang Chen, Huayi Li, Yulong Zhang, Zhixian Yan
+  - **来源**：arXiv:2612.06134（v1，2026-12-03）
+  - **链接**：[arXiv:2612.06134](https://arxiv.org/abs/2612.06134) | [PDF](https://arxiv.org/pdf/2612.06134)
+  - **描述**：针对漏洞挖掘智能体从自身执行轨迹递归自我改进时面临的基准污染、修复后特异性崩塌（修复前召回 74.84%–76.96%，修复后特异性仅 39.22%–43.12%）以及 14%–15% 单样本轨迹翻转率导致的高方差优化问题，提出 StageGate-RSI：经五阶段自动整理流程构建零泄漏配对基准 PairVuln-Multi（203 个提交对）与 PairVuln-Single（1,241 个提交对），用 Teacher-Forced Hypothesis Cards 解耦第一阶段假设生成与第二阶段智能体验证，并设计含四象限对比配对反思与预注册多重统计门控的七槽 RSI 外循环。阶段解耦归因显示 PairVuln-Single 上 56.9% 的修复后误报源于第一阶段话题漂移，修复前假设强制使修复后特异性提升 32.36 个百分点至 75.48%；门控 RSI 外循环抑制赢家诅咒（Winner's Curse），经基础 rubric 分段演化取得 2.26 个百分点的确认搜索增益与 1.83 个百分点的留出验证增益（特异性 +6.67）。
+
+- **HyperInfraRSI: Evidence-Guided Optimization of Distributed Model Training**
+  - **作者**：Weicheng Xue, Xiansong Huang, Renjie Lv, Xizheng Pang, Xiangyi Li, Luobin Liu, Xuetong Zhang, Gangqiang Han, Yanwei Liu, Chongming Liu, Li Yuan, Huihui Zhou, Teng Su, Yonghong Tian
+  - **来源**：arXiv:2612.05885（v1，2026-12-03）
+  - **链接**：[arXiv:2612.05885](https://arxiv.org/abs/2612.05885) | [PDF](https://arxiv.org/pdf/2612.05885)
+  - **描述**：该技术报告提出面向分布式模型训练的智能体驱动性能优化系统 HyperInfraRSI：规划智能体依据 HyperParallel 训练框架的 trace 提出代码或配置修改，试验控制器检查数值行为、核实实际运行的实现并在不做 profiling 的情况下计时完整优化器更新，每个确认的增益成为下一次试验的基准；跨工作负载时，RSI 修订指导后续试验的流程与可执行检查。在 Qwen3.5-9B 上 8 个 die 固定工作量下 MFU 从 6.41% 提升至 36.44%（吞吐 5.69 倍）；在 256-die 的 763B DeepSeek V4.1 Flash 活动中，匹配窗口内 MFU 由 22.62% 提升至 26.36%，越过 25% 目标；Qwen2.5-VL-3B 修复预取路径后监督吞吐提升 8.04%；固定的模型 bring-up 检查套件正确判定数由 2/8 提升至 8/8。
+
+- **RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement**
+  - **作者**：Tianyuan Wu, Wei Gao, Ruibo Fan, Chaokun Chang, Hanfeng Lu, Yuechen Tao, Yinghao Yu, Wei Wang
+  - **来源**：arXiv:2612.05815（v1，2026-12-03）
+  - **链接**：[arXiv:2612.05815](https://arxiv.org/abs/2612.05815) | [PDF](https://arxiv.org/pdf/2612.05815)
+  - **描述**：针对智能体驱动的 RSI 中编码智能体每隔几分钟就要在线改写并基准测试 LLM 推理服务引擎的调度器、缓存与 GPU kernel，而 vLLM、SGLang 等引擎将可变代码与上下文绑定的 GPU 状态耦合、导致 1–15.5 分钟重启或原地补丁静默出错的问题，提出为快速、安全、可问责 RSI 重新架构的服务引擎 RSInfer：以领域无关微内核解耦常驻状态单元与无状态逻辑单元实现秒级原地重载，以类型化 GPU 绑定和经 TLA+ 检验的 epoch 对齐多卡事务实现最小重建，并以规范状态标识实现无残留回滚与异步冷启动验证。单卡代码与配置编辑提交仅需 1.00–2.22 秒（比热重启 vLLM/SGLang 快 32–99 倍）；在 3 个 27B–1.0T 模型上 4–12 小时的自主活动中拦截 12 个静默损坏 kernel，演化出的引擎在未见 256K AgentX trace 上输出吞吐比 SGLang 与带前缀缓存的 DeepInfer 高 19.0%–31.8%。
+
+- **Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots**
+  - **作者**：Shiyu Huang, Junjie He, Lianrui Fan, Qize Yu, Zetian Song, Wenxuan Song, Ieng Hou U, Peiyan Li, Yifan Xie, Jinkun Liu, Wen-Tse Chen, Huixuan Cheng, Ji Xie, Yue Chen, Yuran Wang, Kaixuan Wang, Hongming Chen, Jiadi You, Yiming Qin, Bowen Ping, Qiao Sun, Weijie Wang, Wenbo Zhang, Feng Chen, Akide Liu, Biao Wu, Haoxiao Wang, Chenyangguang Zhang, Feng Tian, Huichi Zhou, Yuxuan Huang, Lihui Niu, Jiangyou Zhu, Junjia Xu, Shuai Chen, Hanwu Liu, Jiaqi Zhang, Zeyu Zhang, Chang Liu, Zexi Li, Yifei Sun, Zizhe Xu, Jie Hu, Donny Y. Chen, Jiawang Bian, Chenjia Bai, Mengdi Xu, Yan Huang, Bin Fang, Yao Mu, Zhongyu Li, Xinhu Zheng, Haoang Li, Hongsheng Li, Jeff Schneider, Wenbo Ding, Ping Luo, Baoqiu Cui
+  - **来源**：arXiv:2612.05701（v1，2026-12-03）
+  - **链接**：[arXiv:2612.05701](https://arxiv.org/abs/2612.05701) | [PDF](https://arxiv.org/pdf/2612.05701) | [项目页](https://roban-ai.github.io/blog/levels-of-embodied-intelligence) | [官方仓库](https://github.com/Roban-AI/levels-of-embodied-intelligence)
+  - **描述**：该愿景与路线图论文提出具身智能分级框架 LoEI（Levels of Embodied Intelligence），以六个等级（从程序化控制到改进学习过程本身）刻画已部署具身系统如何获取并保留能力，并与任务广度一并报告；配套评测协议在多个运行周期中测量练习之外留出任务上的增益，以冻结更新后权重、技能或记忆的匹配对照估计更新效果，并给出将每项保留更新追溯到来源、记录人工投入的报告模板。对 24 个代表性系统的公开证据审计显示，没有系统满足持续自主改进的全部标准，主要因为物理运行时间短或缺乏匹配对照；路线图提出了比较在服务中学习与离线再训练、检验自发学习循环中旧技能保留等实验。
+
+- **Evidence-Grounded Trajectory Diagnosis for Robot Harness Improvement**
+  - **作者**：Sida He, Lingxi Xie, Yunning Cao, Pengfei Chen, Kaiwen Duan, Jiannan Ge, Xinyue Huo, Jiacheng Shao, Qi Tian
+  - **来源**：arXiv:2612.05648（v1，2026-12-03）
+  - **链接**：[arXiv:2612.05648](https://arxiv.org/abs/2612.05648) | [PDF](https://arxiv.org/pdf/2612.05648) | [官方代码](https://github.com/hesd10/trajectory-diagnosis)
+  - **描述**：针对改进机器人 harness 需要准确理解执行失败“发生了什么、为何发生”的问题，提出四阶段轨迹诊断工作流：按时间描述完整执行、将物理事件与任务进度及规划器决策对齐、依据可观测事实评估候选原因、再对照原始证据校验报告以修正错误与遗漏，为 harness 级 RSI 提供结构化诊断反馈。在新采集的 44 个任务、193 条 RoboCasa365 失败轨迹上，主流程（MAIN）与局部变化（LOCAL）覆盖率分别达 94.52% 与 88.05%，比直接分析高 4.00 与 8.18 个百分点、比改编的 REFLECT 基线高 22.17 与 13.77 个百分点；最后的校验阶段将含无依据确定性断言的轨迹从 8 条降至 3 条。
+
+- **Seg-RSI: Harness-Tool Co-Evolution for Reasoning Segmentation**
+  - **作者**：Xingyu Qian, Jiayang Xu, Yuelin Zhang, Songyou Li, Yufei Li, Jiacheng Cen, Dan Shen, Wenbing Huang
+  - **来源**：arXiv:2612.05647（v1，2026-12-03）
+  - **链接**：[arXiv:2612.05647](https://arxiv.org/abs/2612.05647) | [PDF](https://arxiv.org/pdf/2612.05647)
+  - **描述**：针对智能体式推理分割（reasoning segmentation）中智能体工具使用策略与分割模型常被孤立优化、忽视二者相互影响的问题，提出递归 harness-工具协同演化框架 Seg-RSI，在冻结底层 VLM 的前提下联合改进可执行智能体 harness 与可训练分割工具：经验引导的 harness 演化从执行轨迹诊断交互失败并修订 harness，智能体条件化的工具演化则用演化后智能体生成的 prompt 与真值监督优化分割工具，更新后的系统再产生新经验驱动下一轮。在 ReasonSeg 上演化后，于 4 个推理分割基准上 cIoU 与 gIoU 平均分别提升 4.77 与 2.19 个百分点且全部提升，并在医学分布外基准上显示出泛化潜力。
+
+- **SpikeRSI: Recursive Self-Improvement for Spiking Neural Network Design**
+  - **作者**：Wangcheng Tao, Zhanglu Yan, Kaiwen Tang, Weng-Fai Wong
+  - **来源**：arXiv:2612.05516（v1，2026-12-03）
+  - **链接**：[arXiv:2612.05516](https://arxiv.org/abs/2612.05516) | [PDF](https://arxiv.org/pdf/2612.05516)
+  - **描述**：针对现有脉冲神经网络（SNN）神经架构搜索局限于预定义空间、LLM 程序搜索仅把 LLM 当作固定进化流程中的变异算子的问题，提出将 RSI 引入 SNN 设计的 SpikeRSI：智能体同时改进完整的脉冲模型与产生模型的流程（筛选运行、设计规则与计划，并由后续迭代继承和细化），每次修改基于对已训练模型的脉冲级推理（如各层输入脉冲率与 SynOps），并以软/硬约束权衡精度与 SynOps。在相同初始模型、LLM 与 100 个训练候选的预算下，SpikeRSI 在 4 个数据集、两种约束下均优于 EoH、FunSearch 与 OpenArchEvo；硬约束下将初始模型精度提升 6.5–19.7 个百分点，软约束下所选模型仅需初始模型 6%–13% 的 SynOps。
+
+- **PandaProbe: Agents That Learn from Mistakes by Revising Their Own Rules**
+  - **作者**：Sina Tayebati
+  - **来源**：arXiv:2612.05227（v1，2026-12-03）
+  - **链接**：[arXiv:2612.05227](https://arxiv.org/abs/2612.05227) | [PDF](https://arxiv.org/pdf/2612.05227)
+  - **描述**：针对医疗、国防、金融等场景中智能体长流程单步失误代价高且失败模式难以预见的问题，提出结合追踪、评估与反思的开源平台 PandaProbe：评估标记失败后将证据返回同一智能体，由其审视自身行为并提出对操作规则（operating rules）的修订；智能体不能自行批准修订，只有通过有/无该修订的匹配执行对比或前向验证（forward validation）后才进入后续执行，已接受规则可被检索并在新失败暴露局限时再次修订，从而无需重训模型即可跨会话改进。在 4 个开源权重模型、全部 3 个 τ²-bench 领域与 10 个任务的 Terminal-Bench 样本上，16 组配对比较中 PandaProbe 平均分与 pass^4 均高于基线；τ²-bench retail 上 Kimi K2.5 的 pass^4 由 7.9% 升至 21.1%，代价是模型开销为基线的 2.81 倍、单次试验时间中位数增加 7.22 倍。
+
 - **SpatialDarwin: Harness Evolution for Spatial Reasoning**
   - **作者**：Shwetha Ram, Fabian Caba Heilbron, Pankaj Nathani
   - **来源**：arXiv:2612.04338（v1，2026-12-02）
@@ -309,9 +363,9 @@
 
 - **Reinforcement Building: Toward Self-Improving Harnesses for Defensive Software Security Agents**
   - **作者**：Amine Lbath, Aurelien Delaitre, Vadim Okun, Massih-Reza Amini
-  - **来源**：arXiv:2611.36559（v1，2026-11-26）
+  - **来源**：arXiv:2611.36559（v2，2026-12-03）
   - **链接**：[arXiv:2611.36559](https://arxiv.org/abs/2611.36559) | [PDF](https://arxiv.org/pdf/2611.36559)
-  - **描述**：针对 LLM 智能体加剧软件漏洞攻防不对称、而面向特定模型手工定制的多智能体防御 harness 难以跨模型迁移且随模型快速迭代手工重建不切实际的问题，提出面向防御性软件安全智能体的自动 harness 构建框架 Reinforcement Building (RB)：在不更新模型权重的前提下，每轮在训练漏洞上运行当前 harness 并由执行预言机（execution oracle）对补丁评分，由优化器模型提出对子智能体、工具、委派边（delegation edges）与记忆的修改，并经验证门控仅保留严格提升性能的编辑。在 3 个留出基准上将两个开源权重模型的修复成功率相对基础 harness 提升 58%–750%（8.5–36.1 个百分点），在 SEC-bench 上对两个模型均较最强漏洞修复 harness 构建器 ContraFix 相对提升 21%，且在 Gemma-4-31B 上达到与同数据可验证奖励强化学习（RLVR）相同成功率所需训练回合（episode）数少 7.4 倍。
+  - **描述**：针对 LLM 智能体加剧软件漏洞攻防不对称、而面向特定模型手工定制的多智能体防御 harness 难以跨模型迁移且随模型快速迭代手工重建不切实际的问题，提出面向防御性软件安全智能体的自动 harness 构建框架 Reinforcement Building (RB)：在不更新模型权重的前提下，每轮在训练漏洞上运行当前 harness 并由执行预言机（execution oracle）对补丁评分，由优化器模型提出对子智能体、工具、委派边（delegation edges）与记忆的修改，并经验证门控仅保留严格提升性能的编辑。在 3 个留出基准上将三个开源权重模型的修复成功率相对基础 harness 提升中位数 77%，在 SEC-bench 上对两个 Gemma-4 模型均较最强漏洞修复 harness 构建器 ContraFix 相对提升 21%，且在 Gemma-4-31B 上达到与同数据可验证奖励强化学习（RLVR）相同成功率所需训练回合（episode）数少 7.4 倍。
 
 - **PlayCompass: Recursive Self-Improvement for Game Generation with Visually Grounded Evolving Rubrics**
   - **作者**：Fuxiang Zhai, Sixiang Chen, Tengjun Huang, Lei Zhu
@@ -746,6 +800,18 @@
   - **描述**：针对多数自我改进系统仅优化答案或固定元层级（meta-level）的问题，提出保持元操作 $\Omega$ 固定并对其输入进行递归的 Meta$^n$，通过反复作用于自身产物，读取下层求解栈的轨迹与代码，并将下一层生成为策略性预处理与可调用 helper 库。其递归深度由收敛性自适应决定并利用演化归档搜索层链，在两款基座模型上的 8 个基准族中均超越先前的自我改进智能体（在 ARC-AGI-2 上是唯一得分大于零的方法），且随着层深增加自然涌现出不同的分工角色。
 
 ## 评测与基准 (Benchmarks & Evaluations)
+
+- **Waiting for Gödel: Do Self-Improving Agents Improve at Improving?**
+  - **作者**：Anja Surina, Thomas Foster, Louis Kirsch, Edward Hughes
+  - **来源**：arXiv:2612.06167（v1，2026-12-03）
+  - **链接**：[arXiv:2612.06167](https://arxiv.org/abs/2612.06167) | [PDF](https://arxiv.org/pdf/2612.06167)
+  - **描述**：针对用加速的基准性能检测 RSI 会混淆“系统变强”与“改进能力变强”的问题，将自改进智能体区分为执行修改的编辑者（editor）与被修改的目标（target），通过比较初始与自修改后的智能体作为同一目标的编辑者，量化模型递归自我改进的能力。在 5 个模型、3 个基准上对智能体 harness 的自修改进行评测：自修改在所有模型上都提升了验证任务性能，但演化后的编辑者即使经过针对编辑者优势的显式选择，也并不稳定地产出更好的编辑，只是每次编辑生成的 token 更少；重新审视先前相互矛盾的证据后发现，一个简单的 prompt 改动即可大幅缩小此前报告的演化编辑者优势。
+
+- **Self-Modification Without Self-Improvement? Self-Applying Improvers under Matched Budgets in LLM-Driven Algorithm Design**
+  - **作者**：Yin Ching Zhao, Harrison Ou
+  - **来源**：arXiv:2612.04773（v1，2026-12-03）
+  - **链接**：[arXiv:2612.04773](https://arxiv.org/abs/2612.04773) | [PDF](https://arxiv.org/pdf/2612.04773)
+  - **描述**：针对 LLM 算法设计中改进器（improver）可以改写自身、但自我修改是否真能带来更好改进器尚不清楚的问题，在 IOHprofiler 的 6 个伪布尔问题上进行 4 项实验，在相同嵌套调用上限下比较自我应用（R）与基于冻结种子改进器的“有状态固定驱动器”（F），预设等价边界 δ=0.05。R 不断改写自身（改进器中位长度由 24 行增至 127 行），但第 5 代 30 个区组上 Δ=+0.003（90% CI [-0.027, +0.032]），满足等价；更高资源上限下 Δ=-0.019，仍在等价范围内；换用更弱种子时 R 劣于 F（Δ=-0.055）。结论是自我修改不等于自我改进，需在共享资源上限下与固定驱动器对照才能区分；作者注明结果仅适用于单一模型的非思考模式（non-thinking mode）与这些问题。
 
 - **Where Self-Evolving Memory Systems Lose Their Gains: Failure Modes of the Evolution Loop**
   - **作者**：Bowen Fang, Xiaobin Wang, Tianshu Xiao, Kangning Zhang, Xiaoqing Zhang, Liang Wang, Xiaonan Shi, Junming Chen, Pengjun Xie
