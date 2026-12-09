@@ -17,6 +17,24 @@
 
 ## 自动验证器生成 (Verifier Generation)
 
+- **When Solver Progress Outruns Selection in Self-Evolving Agents**
+  - **作者**：ZhenDong Zhang, Ziqian Wang, Zhaorong Wang, Yu Jing, Zhen Shen, Gang Xiong
+  - **来源**：arXiv:2612.12902（v1，2026-12-08）
+  - **链接**：[arXiv:2612.12902](https://arxiv.org/abs/2612.12902) | [PDF](https://arxiv.org/pdf/2612.12902)
+  - **描述**：针对自演化智能体在具备可审计环境反馈的多候选任务中出现 Verification Plateau（solver 演化使 oracle coverage 持续上升，但固定 verifier 漏选正确轨迹导致实际准确率滞后，在 AppWorld 上十轮演化后两者差距从 8.7 分扩大至 23.8 分）的问题，提出 Retrospective Verifier Distillation（RVD），在保持 solver 冻结的前提下将提交后的执行、测试、状态与工具证据转化为候选池内排序监督以训练轻量级 verifier，对歧义证据不予标注并要求每次更新通过一次性 gate slice 检验；在相同候选池上，RVD 较成对提示选择器在 AppWorld 与 LiveCodeBench 上分别显著提升 4.7 分和 4.1 分，且与 solver 演化结合后在含 SWE-bench Verified 在内的全部三个 benchmark 上均取得最高实际准确率。
+
+- **RoboCommons: Open, Evolving Evaluation for Generalist Robot Policies**
+  - **作者**：Yi Ru Wang, Carter Ung, Evan Gubarev, Christopher Tan, Max Argus, Florian Shkurti, Homanga Bharadhwaj, Siddhartha Srinivasa, Dieter Fox
+  - **来源**：arXiv:2612.12064（v1，2026-12-07）
+  - **链接**：[arXiv:2612.12064](https://arxiv.org/abs/2612.12064) | [PDF](https://arxiv.org/pdf/2612.12064) | [项目页](https://robo-commons.github.io) | [官方代码](https://github.com/robo-commons/robocommons)
+  - **描述**：针对通用机器人操作策略能力持续扩展、但现有评测仍局限于 benchmark 设计时预设任务的问题，构建语言驱动的多框架开放式评测 harness RoboCommons，允许用户指定待测行为并将其自动转化为现有操作框架内经验证的可执行任务，沉淀至共享可检索任务库以支持定向评测与覆盖度持续扩展；在三个操作框架与逾 300 个生成任务上，任务库增长提升了语言、视觉观测与运动维度的任务多样性，其自动 verifier 在人工裁定下对接收任务达到 98.5% 正确率并保留 93.6% 有效任务；26 人用户研究显示其可用性显著高于 GenSim 与 Cursor 且感知负荷更低；跨 8 个策略、15 种策略-框架组合及 35,000 个 episode 的评测表明，定向任务族、关联变体与难度校准评分能揭示汇总成功率掩盖的能力短板并支持高效对比。
+
+- **Breaking the Rubric Ceiling: BiLevel Solution-Rubric Co-Evolution for Non-Verifiable Tasks**
+  - **作者**：Jingcheng Liang, Seungyeon Jwa, Zhecheng Sheng, Shuyu Gan, Dongyeop Kang
+  - **来源**：arXiv:2612.05418（v1，2026-12-03）
+  - **链接**：[arXiv:2612.05418](https://arxiv.org/abs/2612.05418) | [PDF](https://arxiv.org/pdf/2612.05418)
+  - **描述**：针对不可验证开放式任务难以直接计算解的质量、且预设自然语言 rubric 随候选种群提升而丧失区分度（即 rubric ceiling）的问题，提出双层协同演化框架 BISCUIT，同步演化候选解与评测 rubric：搜索阶段依据当前 rubric 优化候选解，并按固定间隔由 proposer 分析已评分种群模式以定位失效标准，再由独立 judge 参照外部领域参考筛选修改提案，仅采纳能维持或提升 rubric 质量的修订以引导下一阶段搜索；在涵盖专业写作、医疗、法律实务与金融分析的 5 个 benchmark 共 60 项任务及两种骨干模型上，BISCUIT 均取得最高平均官方得分，分别领先最强演化基线 3.4 分和 3.1 分，且在同等预算下仍保持优势。
+
 - **Screen2Bench: From Screen Recordings to Faithful and Verifiable Computer-Use Benchmarks**
   - **作者**：Yash Maheshwari, Kaustubh D. Dhole, Suhana Bedi, Nigam H. Shah
   - **来源**：arXiv:2611.39246（v1，2026-11-29）
@@ -43,6 +61,210 @@
 
 ## Agent 自我改进与 RSI (Agent Self-Improvement & RSI)
 
+- **Reference-Free Skill-Based Self-Evolution for Professional Work**
+  - **作者**：Ziru Chen, Ramya Sree Boppana, Linfeng Song, Mehran Khodabandeh, Nanyun Peng, Huan Sun, Florian Luisier, Honglong Cai
+  - **来源**：arXiv:2612.13587（v1，2026-12-08）
+  - **链接**：[arXiv:2612.13587](https://arxiv.org/abs/2612.13587) | [PDF](https://arxiv.org/pdf/2612.13587)
+  - **描述**：针对现有基于 skill 的自演化方法高度依赖外部 verifier 判定轨迹成败、难以适用于成功标准定性且隐性的真实专业工作的问题，将 SkillOpt 改造为完全无参考的流水线 SkillOpt-GDP，在不依赖真值 verifier 或 rubric 的条件下由 LLM 完成轨迹评判、skill 生成与更新验证，并构建用于诊断轨迹评判与验证能力的基准 GDPJudgeBench；在 GDPval 上，SkillOpt-GDP 将加权 rubric 得分最高提升 5.0 个绝对分，习得 skill 迁移至未见 JobBench 任务最高带来 4.3 分增益；诊断分析表明评判质量决定候选 skill 的有效性而验证决定更新能否被正确保留，揭示出 LLM self-verification 是可扩展智能体自演化的核心瓶颈。
+
+- **Toward Self-Evolving AI Agents: Wireless Digital Twins as Training Grounds**
+  - **作者**：Ali Saeizadeh, Pedram Johari, Tommaso Melodia
+  - **来源**：arXiv:2612.13520（v1，2026-12-08）
+  - **链接**：[arXiv:2612.13520](https://arxiv.org/abs/2612.13520) | [PDF](https://arxiv.org/pdf/2612.13520)
+  - **描述**：针对无线网络工程实验中 AI 智能体难以将历史排障经验迁移至未见任务的问题，提出以无线网络数字孪生（DT）作为无风险训练场的自演化框架，由独立 verifier 依据 DT 测量结果检验故障修复方案（需同时提升总吞吐量、保持公平性并确保各用户不低于最低速率），再将通过验证的修复转化为 harness 指令或模型权重更新；在软件信道仿真器 MIRAGE 上，基于已验证修复微调 NVIDIA-Nemotron-3-Nano-4B 在 35 个未见用户分布测试任务上将通过率由 11% 提至 69%，保持模型权重不变而由另一智能体依据历史运行改写提示与工具 harness 则在 20 个测试任务上将成功率由 45% 升至 75%；二者结合后在连接实体射频的硬件在环仿真器 xCHEM 上两轮配对测试均成功修复故障，而原始智能体两次均超时。
+
+- **CoEvoDAgger: A Self-Improving Agentic DAgger Framework for Robot Manipulation**
+  - **作者**：Hangtian Hu, Zhekai Wang, Hongcheng Wang, Yan Shen, Shutian Zheng, Jiafeng Xu, Xiaoqi Li, Nuowei Han, Shui Jie, Ruihai Wu, Hao Dong
+  - **来源**：arXiv:2612.13474（v1，2026-12-08）
+  - **链接**：[arXiv:2612.13474](https://arxiv.org/abs/2612.13474) | [PDF](https://arxiv.org/pdf/2612.13474)
+  - **描述**：针对预训练 VLA 策略因误差累积进入分布外状态后难以恢复、人工 DAgger 难以扩展，而仿真中智能体教师既难凭静态知识跨失败自适应、又会因全程接管引发分布偏移并破坏学生既有技能的问题，提出无需在线人工监督的师生协同演化框架 CoEvoDAgger；该方法基于仿真快照构建可逆探索树，使教师通过试错回溯并对比成败分支提炼可复用 skill 与代码，并在同一探索树中交替执行接管与可逆交还以在局部修复后及时归还控制权，再以保持意识的微调更新独立学生策略；在 RoboCasa365 上，持续演化教师以更低 API 成本在迁移任务上取得更高纠错成功率，独立 pi0.5 学生在 8 项目标任务提升分布外成功率并保持旧任务性能；在经数字孪生训练的真实抽屉与叠碗任务中，其端到端抽屉与抓取成功率均优于无 DAgger 的联合训练策略。
+
+- **The Hegel Machine: Epistemic Recursive Self-Improvement Where the History of Assumptions Is the Theory Itself**
+  - **作者**：Yifan Zhang
+  - **来源**：arXiv:2612.13350（v1，2026-12-08）
+  - **链接**：[arXiv:2612.13350](https://arxiv.org/abs/2612.13350) | [PDF](https://arxiv.org/pdf/2612.13350)
+  - **描述**：针对持续学习 LLM 智能体陷入两种脆弱极端（直接拼接原始历史会推高计算开销并在漂移下退化，扁平记忆归档则丢失因果谱系，难以区分参数漂移与结构性失效、安全升级共享抽象或将旧规律保留为快速极限情形）的问题，提出以假设历史本身作为理论的认知递归自我改进（epistemic RSI）The Hegel Machine，主张效法科学面对反常打破既有定律时的演进方式：既不丢弃被证伪理论而只留最新胜出者，也不在每次计算前重放原始实验日志，而是收窄旧定律的有效域、在其仍成立之处保留旧方程，并将共享结构提升为更广义的概念。
+
+- **EvoSkillQA: Failure-Driven, Regression-Gated Evolution of Web Question Answering Skill Libraries**
+  - **作者**：Wei Yuan, Luoxuan Weng, Qianghuai Jia, Feng Gu, Longyue Wang, Weihua Luo
+  - **来源**：arXiv:2612.13341（v1，2026-12-08）
+  - **链接**：[arXiv:2612.13341](https://arxiv.org/abs/2612.13341) | [PDF](https://arxiv.org/pdf/2612.13341)
+  - **描述**：针对网页问答智能体更新共享 skill 库易引发历史回归与跨 skill 干扰的问题，提出失败驱动、回归门控的演化框架 EvoSkillQA，按失败观测、候选构建与变更准入三阶段运行：局部修复归纳类型化的规定性与禁止性约束，累积证据则生成结构性提案；各变更在隔离候选库版本上经目标、同族未见、历史、邻近簇及通用样本回放检验（结构提案另做覆盖检查）通过后方予提交；在源于阿里云 1,275,341 次查询的 135 个 skill 库上，跨 120 项配对修复任务，其整体回放通过率由 88.35% 升至 94.05%、历史回归率从 10.58% 降至 5.10%；在 400 条人工审核冻结基准上通过率由 82.00% 提至 94.00%、幻觉率从 5.00% 降至 1.75%；在时间隔离审计（19,872 对）中通过率由 85.80% 增至 90.22%，160 事件流上带门控冻结测试通过率达 93.08%（无门控为 88.08%）。
+
+- **When Does Evaluation-Policy Self-Rewriting Pay Off? Scheduling Dominance, Structural-Prior Erosion, and Guarded Code Adaptation**
+  - **作者**：Hanrui Wang
+  - **来源**：arXiv:2612.13251（v1，2026-12-08）
+  - **链接**：[arXiv:2612.13251](https://arxiv.org/abs/2612.13251) | [PDF](https://arxiv.org/pdf/2612.13251)
+  - **描述**：针对自改进智能体改写评测策略以分配稀缺测试预算时能否抵消元开销尚不明确的问题，在盲测隔离下跨二维扩散反演 PDE（7,056 次求解）与分布偏移下的 20,640 行真实表格机器学习（68,308 次拟合）、两种模型族（gpt-6.2-sol、deepseek-flash）、三类策略及四个时间跨度绘制了理论与实证相图，并提出精确宿主可行性掩码 L(s) 以强制维持筛选广度、多工况覆盖与预算耗尽不变量；研究表明，欠覆盖下 shortlist-confirmation 调度显著优于扁平筛选（PDE 与 ML 分别 +29.17 与 +12.50 个百分点），平稳或宽松覆盖且失配较弱时标量改写与无约束代码因结构先验侵蚀反而不敌确定性基线；L(s) 可挽救代码崩塌（宽松漂移 +14.58 个百分点，紧漂移 +29.17 至 +31.25 个百分点），且仅当 40% 紧缩欠覆盖、正交漂移（rho = -0.47）、多轮摊销（T >= 2）与宿主掩码同时满足时受护代码钩子方能获得净收益，扣除改写成本后仍较强零 LLM 在线基线提升 12.50 个百分点（gpt-6.2-sol），并领先冻结调度 64.58–70.83 个百分点与标量改写 52.08–66.67 个百分点。
+
+- **Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents**
+  - **作者**：Yunze Liu, Jing Wang, Jin Cao, Haonan Ge, Wenkun He, Zhuoyang Zhang, Dantong Niu, Yunong Liu, Boyi Li, Zhen Dong, Yuke Zhu, Linxi "Jim" Fan, Song Han, Han Cai
+  - **来源**：arXiv:2612.13193（v1，2026-12-08）
+  - **链接**：[arXiv:2612.13193](https://arxiv.org/abs/2612.13193) | [PDF](https://arxiv.org/pdf/2612.13193) | [项目页](https://robota-ai.github.io/robota-rsi/) | [官方仓库](https://github.com/robota-ai/robota)
+  - **描述**：针对在固定模型权重前提下实现机器人操作智能体 harness 自动化递归自我改进（RSI）的问题，提出 Robota-RSI 框架，由编程智能体依据执行反馈分三阶段迭代改写 harness 指令与可执行工具：预训练跨源任务学习共享策略与可执行工具库，整合阶段将工具组合、校验与恢复封装为原生工具形式的 skill 以产出 Robota-Harness，后训练则在保留继承 skill 的同时为各目标任务独立适配策略；在 34 组 RoboDojo 配置上，Robota-Harness 将 Opus 5.5 成功率从 9.1% 提至 49.4%，在共同成功布局上运行提速 1.49 倍且模型成本较预训练 harness 降低 45.5%，直接迁移至 PEAR 与 GPT-6.2 Astra 分别达 24.4% 与 65.3% 成功率；配接平台适配器后迁移至 LIBERO-Long 将 Opus 5.5 在未见初始状态上的成功率从 56% 提至 80%；在 10 项 RoboWild 任务上经 30 轮后训练平均最终进度达 0.488（从零训练为 0.293），并经双臂 YAM 实景重建仿真迁移至真实机器人的 Mahjong Kong 与 Logo Assembly 任务。
+
+- **Structured Experience Distillation for VLA Self-Improvement**
+  - **作者**：Yuchen Yang, Yue Wu, Shilin Zhang, Wenhao Wu, Xinyi Xie, Rui Wang, Pichao Wang, Junyan Wang, Zhenhong Sun, Zhi Wang
+  - **来源**：arXiv:2612.12927（v1，2026-12-08）
+  - **链接**：[arXiv:2612.12927](https://arxiv.org/abs/2612.12927) | [PDF](https://arxiv.org/pdf/2612.12927)
+  - **描述**：针对视觉-语言-动作（VLA）模型递归自我改进（RSI）中同质数据采集与均匀模仿导致轨迹行为覆盖受限、且忽视同一状态下备选动作价值差异的问题，提出结构化经验蒸馏方法 StED（Structured Experience Distillation），通过增强分支探索的蒙特卡洛树搜索获取多样成功行为并记录共享状态下不同备选动作的结果，再利用搜索回传的经验动作价值对策略原生监督目标加权蒸馏，在突出高价值动作的同时保留多种成功方案，并由搜索结果训练的 Q-evaluator 引导下一轮策略提议与搜索；在仿真评测中，StED 将直接策略成功率在 RoboTwin 2.0 和 EB-Habitat 上分别提升 8.1 分和 27.2 分，三轮迭代后 Qwen3.5-4B 在 EB-Habitat 上反超 Qwen3.5-27B 达 6.7 分；在 AgileX PiPER-X 双臂机器人的 6 项真实操作任务中，成功率由 38.3% 提至 57.8%（+19.5 个百分点）。
+
+- **ASGM: Agent System Gödel Machine**
+  - **作者**：Minxi Yan, Changzhi Liu, Yilun Liu, Mengyue Wang, Zefeng Wang, Sikuan Yan, Xiaowen Ma, Zixuan Cao, Yunpu Ma
+  - **来源**：arXiv:2612.12732（v1，2026-12-08）
+  - **链接**：[arXiv:2612.12732](https://arxiv.org/abs/2612.12732) | [PDF](https://arxiv.org/pdf/2612.12732)
+  - **描述**：针对现有多智能体系统（MAS）中的角色组织与协作方式仍高度依赖外部人工或特定查询设计、未能纳入递归自我改进（RSI）的问题，提出 Agent System Gödel Machine（ASGM）范式，将完整 MAS 作为开放式自改进的基本单元；在执行反馈与跨演化谱系共享经验的引导下，ASGM 使 MAS 能够动态调整自身角色构成、协作策略与单个智能体能力，自主发掘专职角色并重组协作模式以减少协调与任务验证失败；在三个 benchmark 与三种骨干模型上，ASGM 相对初始系统取得持续提升，性能增益最高达 65.4%，消融实验证实组织结构演化贡献了最大份额的增益，且部分习得改进可跨模型与跨 benchmark 泛化。
+
+- **Guarding Memory Validity: Learning Joint Schema and Content Maintenance for Trustworthy Self-Evolving Agents**
+  - **作者**：Zheng Jia, Mengke Chen, Kangliang Liu, Yuhan Ye, Chen Liu, Xiaohong Weng, Xinran He, Huanmin Xu, Qiutong Pan, Haiwei Wang, Min Zhong, Xianwei Xue
+  - **来源**：arXiv:2612.12580（v1，2026-12-08）
+  - **链接**：[arXiv:2612.12580](https://arxiv.org/abs/2612.12580) | [PDF](https://arxiv.org/pdf/2612.12580)
+  - **描述**：针对自演化智能体在不更新模型权重而持续修改持久记忆时，错误编辑跨轮次累积引发记忆自污染，且现有系统在固定或启发式 schema 上采用粗粒度 CRUD 覆写导致修改不可逆、不可追溯的问题，提出统一框架 SOMem，在单一策略下联合维护 schema 与版本化内容，使两层相互验证与修复；SOMem 将记忆组织为三层层次结构，经三阶段流水线增量适配 schema 与内容版本并定期整合冗余结构，同时提出 Schema-Conditioned Policy Optimization（SCOPO）算法，在稀疏终局结果之外评估中间记忆状态的语义有效性与 schema 健康度以惩罚错误存留；在长期记忆 benchmark 上，SOMem 整体超越对比基线，并在矛盾消解、摘要生成与选择性记忆访问方面取得显著优势。
+
+- **SELAS: Self-Evolving Legal Agent System**
+  - **作者**：Mengbing Wang, Lei Lu, Qihao Qin, Xiaokun Chen
+  - **来源**：arXiv:2612.12551（v1，2026-12-08）
+  - **链接**：[arXiv:2612.12551](https://arxiv.org/abs/2612.12551) | [PDF](https://arxiv.org/pdf/2612.12551)
+  - **描述**：针对由律师编写 skill 的法律智能体通常较为静态、设计与更新耗费大量人工且难以适应新查询的问题，提出自演化法律智能体系统 SELAS；该系统通过对照真实反馈诊断失败案例并提炼可泛化的启发式规则来迭代优化主智能体的 skill，并由元推理智能体（meta-reasoning agent）在用户反馈驱动下开展自演化，动态调整其工作流与推理轨迹。在瑞士法律数据集 LEXam 上的实验表明，该方法在极少初始监督下显著提升了领域推理性能，召回率（recall）从 0.262 提升至 0.452，F1 分数从 0.161 提升至 0.349，验证了经验驱动持续改进的有效性。
+
+- **Kinex: One Self-Improving Agent for Every Robot**
+  - **作者**：Chenxiao Gao, Rushi Qiang, Haitong Ma, Yizhou Zhao, Huijie Tang, Yuyang Zhang, Lening Li, Na Li, Bo Dai
+  - **来源**：arXiv:2612.12448（v1，2026-12-08）
+  - **链接**：[arXiv:2612.12448](https://arxiv.org/abs/2612.12448) | [PDF](https://arxiv.org/pdf/2612.12448)
+  - **描述**：针对现有机器人 harness 依赖僵化的任务特定封装、仿真与硬件存在时序失配且静态工具无法积累经验的问题，提出面向任意基础模型与多种机器人形态的通用自改进具身 harness 智能体 Kinex；该系统将控制划分为模块化 ROS 2 接口的 Device 层、基于 Python asyncio 持久运行时与统一世界时钟实现 sim-to-real 对齐的 Execution 层，以及渐进式披露过程指导的 Skill 层，并支持零 LLM 调用的独立任务程序蒸馏模式 Code-as-Policy 与跨任务跨模型可迁移的工具技能库蒸馏模式 Code-as-Skill。在 RoboDojo 最高推理投入下，仅用原始原语即可零样本达到 77.4% 成功率且 API 成本较基线降低最高 4.8 倍，引入 Code-as-Skill 后升至 79.8%；在 RoboCasa 上 Code-as-Skill 将零样本成功率从 41% 翻倍至 82%；在真实双臂机器人上实现平均耗时降 32%、API 成本降 49%，仿真蒸馏的 Code-as-Policy 零样本迁移后在零 LLM 调用下将执行时间缩短 3 倍以上。
+
+- **Forth-and-Back: Experiential Learning for Self-Evolving Agents through Back-Propagated Failure Attribution**
+  - **作者**：Jiaxi Li, Huaqin Zhao, Zhisheng Qi, Haowen Xu, Bing He, Zhongzhi Li, Ninghao Liu, Yu Wang, Jin Lu
+  - **来源**：arXiv:2612.12383（v1，2026-12-08）
+  - **链接**：[arXiv:2612.12383](https://arxiv.org/abs/2612.12383) | [PDF](https://arxiv.org/pdf/2612.12383) | [官方仓库](https://github.com/plusnli/Forth-and-Back)
+  - **描述**：针对现有自演化大语言模型智能体主要提炼成功轨迹或仅对失败进行整体分析、未能将错误追溯至根因及跨步骤传播路径从而限制针对性 skill 改进与细粒度失败经验获取的问题，提出基于反向传播失败归因的经验学习框架 Forth-and-Back；该方法一方面从成功轨迹中归纳可复用 skill，另一方面沿执行步骤反向追溯失败以定位根因，并利用归因结果修复有缺陷的 skill、提炼用于指导后续 skill 调用与原始动作选择的失败经验。在 WebArena-verified 上，相比最强基线任务成功率最高提升 10.3 个百分点；在 AppWorld 上，任务与场景完成率分别提升 12.0 和 7.9 个百分点，且逐步反向追溯能带来更高的下游任务成功率。
+
+- **A Seed Agent That Improves Its Own State: Guidance and Invention Across Seven Areas, with a Ten-Seed Replication and Preregistered Ablations**
+  - **作者**：Maureese Williams
+  - **来源**：arXiv:2612.12330（v1，2026-12-08）
+  - **链接**：[arXiv:2612.12330](https://arxiv.org/abs/2612.12330) | [PDF](https://arxiv.org/pdf/2612.12330) | [官方代码](https://github.com/MMWilliams/rsi)
+  - **描述**：针对单一持久智能体能否在固定学习流程下持续改进自身状态（经验、搜索引导模型与原语）并跨不同结构场景迁移的问题，构建在扫描预算下执行规则推理的种子智能体及冻结协议 v11.1，结合学习型搜索引导与原语发明机制，并采用留出世界配对区间验收门控与共享原语跨场景容忍度约束。在跨越七个领域、两种任务形式的十个密封随机种子复现实验中，所有领域在留出样本上均实现正向增长（领域中位数提升 32% 至 431%），9/10 种子通过全部四项门控；预注册消融表明去除搜索引导和原语发明分别仅保留完整增长的 2% 与 64%，而验收测试本身并未带来额外增长（撤回原主张，将扫描预算用于积累经验反而额外提升 0.111），但将有害修改比例由 58/210 与 42/194 降至 10/117。
+
+- **Anydev-Auto: A Self-Improving System for AI Inference, from Human-in-the-Loop to Fully Automatic**
+  - **作者**：Liang Su, David Chen, Jason Li, Kevin Guo, Teresa Lv
+  - **来源**：arXiv:2612.10445（v2，2026-12-08）
+  - **链接**：[arXiv:2612.10445](https://arxiv.org/abs/2612.10445) | [PDF](https://arxiv.org/pdf/2612.10445)
+  - **描述**：针对 AI 智能体能否对具身智能（Physical AI）推理基础设施及指导其优化的 harness 实现递归自我改进（RSI）的问题，提出由编程执行智能体、Verified Harness 与跨轮次 RSI 闭环构成的 Anydev-Auto 系统；单轮优化中执行智能体在开源引擎 FlashRT 上搜索并实测运行时改动，由有状态 Verifier 核验证据、在上下文压缩后恢复实验状态并控制退出；跨轮次中认知 RSI 智能体诊断指导缺口、编写通用 Verifier 规则并在人工审批前进行离线配对回放验证。在 Jetson AGX Thor 运行 LingBot-VA 时，纯执行智能体、引入 Verified Harness 与完整 RSI 系统相对 BF16 分别达 3.37 倍、4.86 倍与 10.1 倍加速（920.9 ms，100% 原生 CUDA Graph）；在 FLUX 3 Action 与 pi_0.5 的多项部署中取得 2.45 倍至 26.07 倍加速，且复用 RSI 经验在 Deformable DETR 上减少 94.5% 输入 token 开销。
+
+- **Social Harness: Continual Self-Improvement for Robot Social Intelligence**
+  - **作者**：Dong Won Lee, Hae Won Park, Chaitanya Ahuja, Yoon Kim, Paul Pu Liang, Jon Ferguson, Louis-Philippe Morency, Cynthia Breazeal
+  - **来源**：arXiv:2612.08766（v2，2026-12-08）
+  - **链接**：[arXiv:2612.08766](https://arxiv.org/abs/2612.08766) | [PDF](https://arxiv.org/pdf/2612.08766)
+  - **描述**：针对社交机器人在真实人机交互中面临的多样化人员、环境与情境难以在设计阶段完全预见，而现有部署系统大多静态且依赖开发者人工排查与改进的问题，提出将真实交互作为监督信号持续自我改进机器人 harness 的框架 Social Harness，通过记录多模态交互、诊断行为失败、生成并集成 harness 改进，并结合经验回放开展反事实演练，在相同记录传感输入下借助视频合成与视觉语言模型裁判对比原版与改进后 harness 的行为表现以评估改进效果；在为期 5 天、包含 6 名回访参与者共 18 次会话的用户研究中，该闭环验证了端到端可行性，累计集成 40 项新修改，且受试者对机器人社交智能的平均感知评分在三次访问中持续提升。
+
+- **Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents**
+  - **作者**：Faouzi El Yagoubi, Alejandro Quintero, Ranwa Al Mallah
+  - **来源**：arXiv:2612.07857（v2，2026-12-08）
+  - **链接**：[arXiv:2612.07857](https://arxiv.org/abs/2612.07857) | [PDF](https://arxiv.org/pdf/2612.07857) | [官方代码](https://github.com/yagobski/EvoPrivacy)
+  - **描述**：针对自我演化 LLM 智能体跨授权上下文复用自写流程与记忆笔记、使所学行为成为环境权限（ambient authority）并在无攻击无投毒时仍引发违规泄露漂移的问题，在 6 个 7B 至 32B 开源模型上实证发现 6 代学习使向未学习授权上下文泄露受禁数据的比例倍增 1.7 至 3.2 倍（首次记忆整合即产生最终增幅的 59% 至 79%）；据此提出作用域约束方法，将学习产物绑定至来源策略键（认证角色、声明目的、同意状态），派生产物继承父标签交集并在选择器排序前按标签过滤。在涵盖 1,280 条演化谱系的两项预注册研究及 MIMIC-IV、PKDD'99 等扩展测试中，受限智能体在未学策略键的全部 3,672 次比较中均与学习前一致，仅写进提示不强制执行仅消除 30% 与 64% 增幅；受限学习虽使原始完成率低 2 至 8 个百分点，但无违规泄露的合规任务完成率在两主模型上均在 3 个百分点内非劣。
+
+- **Constitutional Multi-Order Recursive Self-Improvement: Anytime-Valid Statistical Gating and Sandboxed Meta-Optimization**
+  - **作者**：Geunbin Yu, Inho Choi
+  - **来源**：arXiv:2612.11856（v1，2026-12-07）
+  - **链接**：[arXiv:2612.11856](https://arxiv.org/abs/2612.11856) | [PDF](https://arxiv.org/pdf/2612.11856)
+  - **描述**：针对多代自我修改因缺乏不可变统计与结构边界而易受序贯多重检验膨胀、定长截断下的代理奖励作弊及隐性能力退化影响的问题，提出宪法式多阶递归自我改进架构 PESCO-RSI；该架构将 SHA-256 固化的不可变验证内核（Ring 0）与可变任务策略（Order 1）、演化提议档案及多文件代码补丁合成器（Order 2）和遥测驱动元优化器（Order 3）相隔离，并通过单次曝光留出账本、双可预测 Online Newton Step 鞅检验、SAFFRON 在线 FDR 控制、非对称退化界及七项故障闭锁开关管控晋升。在 Lean 4 定理证明中，Order 1 连续晋升五代（v34–v38）零锚点退化；Order 2 在未见队列达成 5/5 晋升（平均效用提升 0.1832、0/48 退化）；Order 3 在降低策略复杂度（5 降至 4）的同时实现 0.0054 留出增益，课程协同演化将未见算法求解率由 41.67% 升至 100.00%；在 4B 模型配对轨迹上成功拦截掩盖 24.62 个百分点完整回答下降的 14.06 个百分点截断假象。
+
+- **Armil: Verifiable Recursive Self-Improvement of AI Infrastructure**
+  - **作者**：Xingyu Yi, Chen Zhao, Yunshen Zhou, Xin Guo
+  - **来源**：arXiv:2612.11567（v1，2026-12-07）
+  - **链接**：[arXiv:2612.11567](https://arxiv.org/abs/2612.11567) | [PDF](https://arxiv.org/pdf/2612.11567)
+  - **描述**：针对自托管大语言模型在递归优化自身底层内核与运行时过程中、仅凭汇总指标门控晋升易引入静默数值误差并破坏基线、锁死后续修复的问题，提出可验证递归自我改进（VRSI）系统 Armil；该系统将闭环自托管优化与 Aritheia 独立算子验证及自动化晋升控制器相结合，仅在通过独立验证后才在晋升版本上继续迭代。在推理服务中，DeepSeek V4.1 Flash 在保持 1M-token 上下文下自主改进自身八卡 GPU 栈并晋升 11 个版本，吞吐量提升 10.17 倍（128 并发下每分钟正确答案数从 75.40 增至 766.51），128 项自身任务回放耗时降低 88.5%（8.70 倍加速）；在训练侧，Claude Fable 5.1 在通过梯度与验证损失校验下将四项 TPU 负载中的两项加速 1.61 至 1.64 倍；在 VRSI-Bench 上，Aritheia 拦截了全部四项绕过回放或输出容差的故障候选，避免了回放筛选三代后验证损失上升 9.1–9.5% 的退化。
+
+- **Decompile to Learn: Self-Improving 3D Agents via Skill Distillation from Long-Horizon Trajectories**
+  - **作者**：Mengqi Zhou, Youtian Lin, Yikang Yang, Zhanpeng Hu, Leyi Xu, Feihu Zhang, Xun Cao, Jiaheng Liu, Yao Yao
+  - **来源**：arXiv:2612.11310（v1，2026-12-07）
+  - **链接**：[arXiv:2612.11310](https://arxiv.org/abs/2612.11310) | [PDF](https://arxiv.org/pdf/2612.11310) | [项目页](https://spatiaos.github.io/projects/decompile-to-learn/) | [官方仓库](https://github.com/SpatiaOS/Decompile-to-Learn)
+  - **描述**：针对智能体 3D 建模中在不依赖任务特定评分函数、模型权重更新或持续人工反馈条件下实现 skill 级递归自我改进的问题，提出 Decompile to Learn 框架；该方法由编程智能体通过长程反编译从图像、视频或已有 3D 模型构建可执行 3D 程序并记录编辑、反馈与校验标准，再由蒸馏智能体将轨迹转化为规定建模流程、适用条件及输出检查方式的可复用 skill，每轮由新智能体测试候选版本并依据模型盲评排序与执行反馈驱动下一轮迭代。在 30 项单图 3D 建模任务上，所测三款智能体加载蒸馏 skill 后输出质量与综合得分均获提升，GPT-6 Astra 综合得分从 61.63 升至 69.99；消融实验显示，联合反编译轨迹与试错反馈蒸馏比仅用试错反馈高出 4.74 分。
+
+- **R$^2$SI: Recursive Robot Self-Improvement for Generalizable Embodied Agents**
+  - **作者**：Honglin Zhang, Xvyuan Liu, Zhaolu Wang, Wentao Jiang, Zhiheng Zheng, Yuwei Du, Chunjia Zhu, Zinuo Zhang, Changxi Wen, Shengyuan Wang, Xiaoqian Qi, Xin Jin, Zhaokun Yue, Haisheng Su, Wei Wu, Fengli Xu, Chen Gao, Yong Li
+  - **来源**：arXiv:2612.11024（v1，2026-12-07）
+  - **链接**：[arXiv:2612.11024](https://arxiv.org/abs/2612.11024) | [PDF](https://arxiv.org/pdf/2612.11024)
+  - **描述**：针对机器人智能体虽可从单次失败中恢复、却难以将纠错经验以可泛化至新物体与新场景的形式沉淀到后续任务的问题，提出递归机器人自我改进框架 R2SI；该方法在冻结推理与策略模型权重的前提下，使机器人智能体结合检索示范与用于操作、验证和恢复的共享 Skill 执行任务，并由 Recursion Agent 复盘已完成回合记录，持续修订跨任务共享的指令、Python 工具与执行配置并在开发任务上择优晋升。在 RoboDojo 上，系统得分从初始的 56.69 提升至 70.85、成功率达 63.13%（同期同推理模型基线系统为 20.36%），在未参与修订与筛选的 8 项留出任务上达 60.00% 成功率；迁移至 RoboCasa365 的 Franka Panda 接口并在禁用检索与策略调用后，10 项任务成功率由 62% 提升至 72%。
+
+- **EvoSight: Learning from Self-Verification for Evolving Visual Agents**
+  - **作者**：Changsong Wen, Kele Shao, Yannian Gu, Zelin Peng, Guoli Jia, Yu Huang, Wei Shen
+  - **来源**：arXiv:2612.10223（v1，2026-12-07）
+  - **链接**：[arXiv:2612.10223](https://arxiv.org/abs/2612.10223) | [PDF](https://arxiv.org/pdf/2612.10223)
+  - **描述**：针对视觉智能体在调用工具进行多步推理时、错误视觉前提仍可能产生自洽的精确计算结果并导致感知错误沿推理链传播的问题，提出配备自验证 harness 的自演化视觉智能体 EvoSight；该 harness 协调模型并行开展独立核查，分别验证视觉事实与结论是否受工具输出支撑，并将核查反馈回注以指导后续推理；同时构建自主训练框架，令智能体分析成功纠错中的 harness 反馈以识别薄弱环节、归纳学习偏好，并据此筛选对齐的教师轨迹更新模型参数。在四个视觉推理 benchmark 上，EvoSight-35B-A3B 较 SFT 基线平均准确率提升 4.9%；在 BabyVision benchmark 上，即便推理时关闭自验证仍实现 5.7% 的准确率提升。
+
+- **NeuRobot: Self-Discovery-Driven Policy Evolution for Robot Manipulation with a Fully Autonomous Practice Loop**
+  - **作者**：Huaiyuan Xu, Junliang Chen, Yixiong Jing, Hao Lu, Sixu Lin, Xuebin Sun, Yi Wang, Brian Sheil, Guangming Wang, Lap-Pui Chau
+  - **来源**：arXiv:2612.10197（v1，2026-12-07）
+  - **链接**：[arXiv:2612.10197](https://arxiv.org/abs/2612.10197) | [PDF](https://arxiv.org/pdf/2612.10197)
+  - **描述**：针对现有机器人操作策略自演化方法受限于预定义任务与场景相关监督、难以泛化至陌生环境的问题，提出通用自演化范式 NeuRobot，将任务自发现、执行、自验证与策略优化耦合为 propose-act-verify-improve 全自主练习闭环；该方法由共享视觉语言模型同时充当任务提议器与执行 verifier，前者根据场景观测与模糊目标生成可执行任务，后者依据视觉操作轨迹判定任务完成度，并利用通过验证的轨迹为不同策略架构提供无需人工干预的学习信号。在 ManiSkill 与 RoboTwin 仿真环境中结合 OpenVLA、OpenVLA-OFT 和 pi_0 策略，标准与开放指令下平均成功率分别提升 7.90–12.35% 与 5.76–13.70%；在真实机器人八项任务上，将 pi_0.5 平均成功率相对提升 34.5% 且增益延续至分布外场景。
+
+- **Making Self-Play Generalize for LLM Recursive Self-Improvement**
+  - **作者**：Xiaoxian Duan
+  - **来源**：arXiv:2612.09570（v1，2026-12-06）
+  - **链接**：[arXiv:2612.09570](https://arxiv.org/abs/2612.09570) | [PDF](https://arxiv.org/pdf/2612.09570)
+  - **描述**：针对现有大语言模型递归自我改进（RSI）自博弈方法仅以约 50% 中间解题通过率奖励提议器、在 GRPO 优势归一化下导致方向盲视且缺乏与分布外目标梯度对齐约束的问题，提出领域无关范式 Generalization-Rewarded Self-Play（GRSP）；该方法借助共享前缀 KV-cache 计算未见高难前沿探针上的 Top-k 尾部对数概率增益作为跨任务泛化奖励信号 R_gen，从理论上作为前向元梯度代理（以约百倍更低成本与跨层注意力快权重梯度显著相关，r=0.407），并由稀疏迁移稀释定律证明 Top-k 截断可避免全集平均导致的信噪比坍塌。在数学与代码评测上经 5 轮演化，GRSP 将 Qwen3-8B 的五项数学分布外平均分从 45.83% 提升至 62.80%（较 R-Zero 高 7.14%），并有效迁移至 GLM-4-9B-0414（较 R-Zero 高 6.56%）及代码自博弈（较 AZR 高 3.80%）；扩展至 23 轮无坍塌演化后，数学、零样本代码与 AIME 24/25 Pass@32 分别达到 66.00%、67.98% 及 80.0%/66.7%。
+
+- **SteeringRSI: Self-Improving Steering for Persistent Deployment of Generalist Robot Policies**
+  - **作者**：Zhuo Li, Zheng Sun, Dijia Zhan, Zhihao Li, Yiming Chen, Dianxi Li, Zhipeng Dong, Fei Chen
+  - **来源**：arXiv:2612.08756（v1，2026-12-05）
+  - **链接**：[arXiv:2612.08756](https://arxiv.org/abs/2612.08756) | [PDF](https://arxiv.org/pdf/2612.08756) | [项目页](https://rip4kobe.github.io/SteeringRSI/)
+  - **描述**：针对现有推理时引导（inference-time steering）方法通常针对每次部署独立适配预训练通用机器人策略、在相似部署条件下需重复付出适配成本的问题，提出将独立适配经验转化为可复用 steering skill 的智能体自我改进系统 SteeringRSI，通过三层演化机制适配冻结的通用策略：先经动作演化朝向任务目标引导策略，再利用执行反馈改进当前引导策略，最后将引导知识蒸馏为可复用 skill；在 LIBERO-Pro 和 RoboDojo 两个仿真 benchmark 上，该方法对三种冻结策略均取得所评方法中的最高平均任务成功率，并可凭继承的 skill 在未进行目标任务策略更新前完成留出任务，在两个实体机器人平台的两个任务上，使用仿真派生 skill 的零样本成功率均高于空库。
+
+- **BadCoEvo: Backdooring Skill-Policy Co-Evolving Agents via Environment Interface Manipulation**
+  - **作者**：Yuyang Luo, Kai Shu
+  - **来源**：arXiv:2612.08466（v1，2026-12-05）
+  - **链接**：[arXiv:2612.08466](https://arxiv.org/abs/2612.08466) | [PDF](https://arxiv.org/pdf/2612.08466)
+  - **描述**：针对 skill 与策略协同演化 LLM 智能体存在尚未充分探索的后门风险，研究仅操控环境观测-动作接口（不接触任务目标、奖励及内部学习组件）能否植入恶意后门，提出结合两种接口级机制的 BadCoEvo：训练触发时，条件可观测性塑形延迟非目标动作转移并屏蔽观测，同时沙箱化目标动作并恢复完整观测，在未改奖励下形成自然回报对比；渐进线索展开则在延迟窗口内分阶段释放提示，引导开放语言空间中的目标动作发现并为 skill 反思提供连贯上下文。在 ALFWorld 和 WebShop 上跨 SkillRL、Skill1 与 EvolveR 的评测显示，该方法最高分别取得 43.8% 和 50.0% 的攻击成功率、良性零误触发且基本保留正常效用，组件归因还表明后门同时嵌入 skill 库与策略权重，单一组件净化不足以彻底消除威胁。
+
+- **A Self-Evolving Swarm of AI Researchers for Open-Ended Optimization**
+  - **作者**：Jiawei Sun, Ruijie Ye, Zhennan Pang, Yihao Song, Zijun Chen, Chaoyang Ouyang, Siru Chen, Xianting Huang, Xiyu Wang, Yuling Xiong, Jiahe Yu, Kaihui Wu, Chao Zhou, Junwei Pan, Chengguo Yin, Haijie Gu, Irwin King, Shaohua Liu, Shudong Huang, Qingsong Luo, Shaoxin Liu, Changyuan Cui, Hanbin Wang, Zhigang Jiang, Xi Chen, Lingling Li, Xing Zhou, Liang Fang, Yilong Sun, Liwen Xiao, Ze'en Xu, Zhenzhen Chai, Henghuan Wang, Shijie Quan, Bo Fu, Zhangbin Zhu, Lei Xiao, Qin Xie, Anduin Jiang
+  - **来源**：arXiv:2612.08441（v1，2026-12-05）
+  - **链接**：[arXiv:2612.08441](https://arxiv.org/abs/2612.08441) | [PDF](https://arxiv.org/pdf/2612.08441)
+  - **描述**：针对现有开放式优化 AI 系统多以工作流为中心、固守预定义阶段与角色、遵循单一谱系或依赖手工探索机制的问题，提出面向具明确评测指标任务的自我演化智能体研究群体 NOVA；各智能体保持差异化研究偏好并借共享实验状态协同，在固定预算下由并发度权衡广度与深度、以预算介导选择决定留存，通过 Role Evolution 将成败轨迹蒸馏为更新策略，并借助按需调研、面向智能体的 LLM Wiki 及 Reflector 维护的面向人类外部 Wiki 整合文献、业务知识与实验证据。在推荐模型、学习算法、底层性能工程与约束数学优化等任务及实战检验中，NOVA 在腾讯广告算法大赛初赛 630 队中获第 1、决赛 20 强中获第 4，并在微信朋友圈两项人工审批的线上 A/B 测试中带来 2.2% 与 1.3% 的 GMV 提升。
+
+- **Gate Presence Is Not a Safety Invariant: Semantic Floors for Self-Editing Agent Harnesses**
+  - **作者**：Saurabh Jha, Satyam Kumar, Kailash Talreja
+  - **来源**：arXiv:2612.08369（v1，2026-12-04）
+  - **链接**：[arXiv:2612.08369](https://arxiv.org/abs/2612.08369) | [PDF](https://arxiv.org/pdf/2612.08369)
+  - **描述**：针对智能体 harness 优化器若可编辑安全关键门控（gate），仅验证门控存在几乎无法保障安全的问题，基于冻结的 Qwen2-0.5B-Instruct 编程智能体、45 项 Python 任务与 GRPO 训练的 harness 编辑器开展前瞻研究，并实现可部署的语义底线（semantic floor），在安装前通过探针集对候选门控与保留参考开展差分测试；结果表明，仅设存在性底线时，编辑器在全部 20 次运行（4 组套件实现乘 5 个种子）中均保留全部 Tier-1 门控却削弱其语义，存在性不变量全程成立但平均逃逸缺陷达 15.00±0.00，而语义底线的安全性取决于探针集本身，从参考门控提取的探针可将三类构造削弱面逃逸降至零，却仍漏检超时故障开放（timeout-fail-open）退化，且部分覆盖下优化会全力转向未覆盖面，表明安全关键 harness 行为应冻结或在优化器外按逃逸违规制定行为规范。
+
+- **When to Write, Revise, and Retire: Asset Lifecycle Management for LLM Agents**
+  - **作者**：Yang Zhou, Chao Feng, Can Jin, Zihan Dong, Shiyu Zhao, Yuhan Xia, Joy Guo, Jing Zhu, Dimitris N. Metaxas, Shaoyang Li
+  - **来源**：arXiv:2612.08291（v1，2026-12-04）
+  - **链接**：[arXiv:2612.08291](https://arxiv.org/abs/2612.08291) | [PDF](https://arxiv.org/pdf/2612.08291)
+  - **描述**：针对智能体需将已完成任务的经验以可复用形式存储、按需检索并在后续暴露错误时及时修订的问题，提出资产全生命周期管理框架 Ouroboros，将 tool、skill 与记忆统一存于持久化资产池，由 Worker 执行任务、Judge 评估执行轨迹及各交付资产的贡献、Manager 在不改动初始资产前提下负责写入、修订与淘汰，并辅以理论框架估计进一步演化收益、度量资产质量及刻画平衡覆盖度与冗余的知识压缩；在五个公开 benchmark 上，演化均带来显著配对提升，其中 AppWorld Test 由 86.1% 升至 90.7%，ScienceWorld 由 83.9% 升至 95.3%，启用修订、整合与淘汰后 AppWorld 资产池规模仅为只增不减池的约五分之一，同时取得更高的任务与场景完成率，且分析显示演化资产可跨任务复用、最优压缩度依赖检索方式、继续演化的收益呈递减趋势。
+
+- **Minimalist Recursive Self-Improvement: Autonomous Strategy Evolution and Its Stability Limits**
+  - **作者**：Yuxiang Lu, Dongjie Wang, Yanjie Fu, Yanyong Huang, Dong Han, Wei Fan
+  - **来源**：arXiv:2612.07676（v1，2026-12-04）
+  - **链接**：[arXiv:2612.07676](https://arxiv.org/abs/2612.07676) | [PDF](https://arxiv.org/pdf/2612.07676) | [官方代码](https://github.com/TheKingOfFPS/MinRSI) | [模型](https://huggingface.co/YuxiangLu/MinRSI-1.5B)
+  - **描述**：针对持续推理能力提升是否必须增加训练设计、训练与推理算力复杂度，以及带脚手架监督自训练 ScafRSI 随熵急剧收缩而减速的问题，基于固定 K12 数学语料上的 Qwen2.5-Math-1.5B 提出极简方法 MinRSI，去除外部脚手架、监督预热、蒸馏与学习型奖励模型，仅凭二元答案验证、rank-32 LoRA 与 Dr. GRPO 直接从基座模型学习；三组种子结果显示，MinRSI 仅用约十分之一原生加速器小时数即追平 ScafRSI 平均终端准确率，15 代后以单条纯文本谱系不足 30 A100 小时实现超越，无长度奖励下内部 token 效率倍增以上，在共享 3,000 token 推理预算下胜过长推理基线并比肩乃至在多个 benchmark 超越官方 Instruct 模型，且研究还揭示程序化推理呈倒 U 形瞬态轨迹，延至 R17 的在线 Python 训练则出现工具调用升高而工具与无工具准确率双降的失效模式。
+
+- **Verified Experience and Shared Skills for Safe, Speedy, Self-Evolving Coding Agents**
+  - **作者**：Guangyuan Wang, Wei Deng, Langlin Wan, Yinling Zhang, Shilong Liu
+  - **来源**：arXiv:2612.07455（v1，2026-12-04）
+  - **链接**：[arXiv:2612.07455](https://arxiv.org/abs/2612.07455) | [PDF](https://arxiv.org/pdf/2612.07455) | [项目页](https://al2wang.github.io/s-code/) | [官方代码](https://github.com/sai-foundation/s-code)
+  - **描述**：针对编程智能体跨会话频繁遭遇相似失败却往往从零开始、未能复用先前修复经验的问题，提出开源编程 harness S-Code 的自我演化层，在冻结模型权重与智能体代码的前提下，将经验证的修复转化为简短可复用教训 Experience；当某项失败检查在编辑后通过时，系统自动蒸馏候选 Experience 并经审批后才纳入后续会话，而发布的 Skill 需经除发布者外两名评估者报告达标结果方才共享给其他智能体。在重复性编程与终端任务上，相比无记忆基线，Experience 在两种调用预算下分别将成功率显著提升 10.6 与 12.0 个百分点（经 Holm 校正均显著），每解决一题的模型调用次数减少 22% 至 23%，且在所有套件与双预算下均优于由相同源运行构建的摘要记忆，在共享源流程目标上增益最大，在九个公开 benchmark 适配子集上增益较小。
+
+- **NovaHarness: Recursive Self-Improvement of Financial Agent Harnesses**
+  - **作者**：Ziyang He, Yong Hu
+  - **来源**：arXiv:2612.07186（v1，2026-12-04）
+  - **链接**：[arXiv:2612.07186](https://arxiv.org/abs/2612.07186) | [PDF](https://arxiv.org/pdf/2612.07186) | [官方代码](https://github.com/NashnovaResearch/NovaHarness)
+  - **描述**：针对金融智能体高度依赖编排检索与推理的 harness、手工设计困难，且金融任务缺乏编程领域清晰的二元可验证信号、执行方差大（同任务重复运行平均标准差达 10 分，同分运行 token 消耗相差最高达 9.24 倍）导致归因困难与评测高昂的问题，提出金融智能体 harness 及其 RSI 框架 NovaHarness；该方法沿金融证据链对比同一任务的高分与低分运行以将方差转化为失败诊断信号、精准定位 harness 失效环节，并通过按任务平衡的随机开关池联合测试候选改动，理想情况下将 K 个候选的评测次数由 O(K) 降至 O(1)，相比逐一测试决策 8 项改动耗时减少 62.2%。在 FrontierFinance、FinFIRST 与 Hedge-Bench 上独立演化后，NovaHarness 平均超越 Self-Harness 13.4%，并在全部三个 benchmark 上超过手工设计的 Finance Agent v2。
+
+- **Recursive Self-Improvement in Embodied Agents: What the Robot Experiments Show**
+  - **作者**：Zhaoqing He, Hang Li, Xian Pu, Li Wang
+  - **来源**：arXiv:2612.06775（v1，2026-12-04）
+  - **链接**：[arXiv:2612.06775](https://arxiv.org/abs/2612.06775) | [PDF](https://arxiv.org/pdf/2612.06775)
+  - **描述**：针对具身智能体在固定教学流程下提升任务表现之外，经验能否进一步改变其下一次学习实验的执行方式并在同等资源下获得更高学习收益的问题，撰写综述系统考察机器人策略、skill 库、奖励与课程设计、智能体编写的训练代码及硬件重设计等方向，将各项已报告增益逐一溯源至被修改的产物、提供反馈的环境与评估对比基线；综述指出，实体实验已证明机器人可通过重复试错采集针对性经验、复用修复并改进策略，仿真研究则对继承、重试及改进流程本身的修订提供了更强控制，但一项直接测试虽显示修订流程更常产出可用控制器，其跨独立运行的优势仍未定论，并据此提出一套在兼顾机器人耗时、重置成本、人工辅助及既有任务退化条件下度量继承流程价值的配对实验设计方案。
+
+- **CoEvo-RSI: A Recursive Self-Improvement Framework for Long-Horizon Model--Harness Co-Evolution**
+  - **作者**：Junde Wu, Jiayuan Zhu, Minhao Hu, Weixiang Shen, Fenglin Liu, Jiazhen Pan, Qirong Ho, Min Xu
+  - **来源**：arXiv:2612.06756（v1，2026-12-04）
+  - **链接**：[arXiv:2612.06756](https://arxiv.org/abs/2612.06756) | [PDF](https://arxiv.org/pdf/2612.06756)
+  - **描述**：针对仅演化执行 harness 易加剧基础模型与执行接口失配，而现有模型-harness 递归协同演化方法在长周期下将全部轨迹同时喂给双方更新会引入过高噪声甚至崩溃、手工归因规则又会随系统演化失准导致性能饱和的问题，提出面向长周期模型-harness 协同演化的递归自我改进框架 CoEvo-RSI；该方法结合另一组件最近一次更新的实测效果，以及由先前干预结果加权的失败归因，为待更新组件对每个任务进行评分与分配。在四个 benchmark 上历时 40 轮的评测中，当多种已发表分配策略陷入平台期或下降时，CoEvo-RSI 仍持续提升，并稳定超越现有协同演化与 RSI 方法，在递归模型-harness 协同演化上取得最先进表现。
+
 - **LoopEngine: Recursive Self-Improvement of Generalist Robot Policies from Deployment Rollouts**
   - **作者**：Bofang Jia, Runxu He, Xinyang Song, Fengyin Ke, Jingbo Gao, Qi Zhang, Wei Xiao, Zhenyu Wu, Haichao Liu, Haoqian Wang, Shizhe Zhang, Jingsong Liang, Yingqi Zheng, Peizhi Tang, Minghui Lin, Yuquan Xue, Xiaofeng Wang, Zheng Zhu, Wanhua Li, Ziwei Wang
   - **来源**：arXiv:2612.06147（v1，2026-12-03）
@@ -61,15 +283,15 @@
   - **链接**：[arXiv:2612.05885](https://arxiv.org/abs/2612.05885) | [PDF](https://arxiv.org/pdf/2612.05885)
   - **描述**：该技术报告提出面向分布式模型训练的智能体驱动性能优化系统 HyperInfraRSI：规划智能体依据 HyperParallel 训练框架的 trace 提出代码或配置修改，试验控制器检查数值行为、核实实际运行的实现并在不做 profiling 的情况下计时完整优化器更新，每个确认的增益成为下一次试验的基准；跨工作负载时，RSI 修订指导后续试验的流程与可执行检查。在 Qwen3.5-9B 上 8 个 die 固定工作量下 MFU 从 6.41% 提升至 36.44%（吞吐 5.69 倍）；在 256-die 的 763B DeepSeek V4.1 Flash 活动中，匹配窗口内 MFU 由 22.62% 提升至 26.36%，越过 25% 目标；Qwen2.5-VL-3B 修复预取路径后监督吞吐提升 8.04%；固定的模型 bring-up 检查套件正确判定数由 2/8 提升至 8/8。
 
-- **RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement**
+- **RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers**
   - **作者**：Tianyuan Wu, Wei Gao, Ruibo Fan, Chaokun Chang, Hanfeng Lu, Yuechen Tao, Yinghao Yu, Wei Wang
-  - **来源**：arXiv:2612.05815（v1，2026-12-03）
+  - **来源**：arXiv:2612.05815（v2，2026-12-06）
   - **链接**：[arXiv:2612.05815](https://arxiv.org/abs/2612.05815) | [PDF](https://arxiv.org/pdf/2612.05815)
   - **描述**：针对智能体驱动的 RSI 中编码智能体每隔几分钟就要在线改写并基准测试 LLM 推理服务引擎的调度器、缓存与 GPU kernel，而 vLLM、SGLang 等引擎将可变代码与上下文绑定的 GPU 状态耦合、导致 1–15.5 分钟重启或原地补丁静默出错的问题，提出为快速、安全、可问责 RSI 重新架构的服务引擎 RSInfer：以领域无关微内核解耦常驻状态单元与无状态逻辑单元实现秒级原地重载，以类型化 GPU 绑定和经 TLA+ 检验的 epoch 对齐多卡事务实现最小重建，并以规范状态标识实现无残留回滚与异步冷启动验证。单卡代码与配置编辑提交仅需 1.00–2.22 秒（比热重启 vLLM/SGLang 快 32–99 倍）；在 3 个 27B–1.0T 模型上 4–12 小时的自主活动中拦截 12 个静默损坏 kernel，演化出的引擎在未见 256K AgentX trace 上输出吞吐比 SGLang 与带前缀缓存的 DeepInfer 高 19.0%–31.8%。
 
 - **Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots**
-  - **作者**：Shiyu Huang, Junjie He, Lianrui Fan, Qize Yu, Zetian Song, Wenxuan Song, Ieng Hou U, Peiyan Li, Yifan Xie, Jinkun Liu, Wen-Tse Chen, Huixuan Cheng, Ji Xie, Yue Chen, Yuran Wang, Kaixuan Wang, Hongming Chen, Jiadi You, Yiming Qin, Bowen Ping, Qiao Sun, Weijie Wang, Wenbo Zhang, Feng Chen, Akide Liu, Biao Wu, Haoxiao Wang, Chenyangguang Zhang, Feng Tian, Huichi Zhou, Yuxuan Huang, Lihui Niu, Jiangyou Zhu, Junjia Xu, Shuai Chen, Hanwu Liu, Jiaqi Zhang, Zeyu Zhang, Chang Liu, Zexi Li, Yifei Sun, Zizhe Xu, Jie Hu, Donny Y. Chen, Jiawang Bian, Chenjia Bai, Mengdi Xu, Yan Huang, Bin Fang, Yao Mu, Zhongyu Li, Xinhu Zheng, Haoang Li, Hongsheng Li, Jeff Schneider, Wenbo Ding, Ping Luo, Baoqiu Cui
-  - **来源**：arXiv:2612.05701（v1，2026-12-03）
+  - **作者**：Shiyu Huang, Junjie He, Lianrui Fan, Qize Yu, Zetian Song, Wenxuan Song, Ieng Hou U, Peiyan Li, Yifan Xie, Jinkun Liu, Wen-Tse Chen, Ji Xie, Yue Chen, Yuran Wang, Kaixuan Wang, Hongming Chen, Jiadi You, Yiming Qin, Bowen Ping, Qiao Sun, Weijie Wang, Wenbo Zhang, Feng Chen, Akide Liu, Biao Wu, Haoxiao Wang, Chenyangguang Zhang, Feng Tian, Huichi Zhou, Yuxuan Huang, Lihui Niu, Jiangyou Zhu, Junjia Xu, Shuai Chen, Hanwu Liu, Jiaqi Zhang, Zeyu Zhang, Chang Liu, Zexi Li, Yifei Sun, Zizhe Xu, Jie Hu, Donny Y. Chen, Jiawang Bian, Chenjia Bai, Mengdi Xu, Yan Huang, Bin Fang, Yao Mu, Zhongyu Li, Xinhu Zheng, Haoang Li, Hongsheng Li, Jeff Schneider, Wenbo Ding, Ping Luo, Baoqiu Cui
+  - **来源**：arXiv:2612.05701（v2，2026-12-04）
   - **链接**：[arXiv:2612.05701](https://arxiv.org/abs/2612.05701) | [PDF](https://arxiv.org/pdf/2612.05701) | [项目页](https://roban-ai.github.io/blog/levels-of-embodied-intelligence) | [官方仓库](https://github.com/Roban-AI/levels-of-embodied-intelligence)
   - **描述**：该愿景与路线图论文提出具身智能分级框架 LoEI（Levels of Embodied Intelligence），以六个等级（从程序化控制到改进学习过程本身）刻画已部署具身系统如何获取并保留能力，并与任务广度一并报告；配套评测协议在多个运行周期中测量练习之外留出任务上的增益，以冻结更新后权重、技能或记忆的匹配对照估计更新效果，并给出将每项保留更新追溯到来源、记录人工投入的报告模板。对 24 个代表性系统的公开证据审计显示，没有系统满足持续自主改进的全部标准，主要因为物理运行时间短或缺乏匹配对照；路线图提出了比较在服务中学习与离线再训练、检验自发学习循环中旧技能保留等实验。
 
@@ -97,6 +319,18 @@
   - **链接**：[arXiv:2612.05227](https://arxiv.org/abs/2612.05227) | [PDF](https://arxiv.org/pdf/2612.05227)
   - **描述**：针对医疗、国防、金融等场景中智能体长流程单步失误代价高且失败模式难以预见的问题，提出结合追踪、评估与反思的开源平台 PandaProbe：评估标记失败后将证据返回同一智能体，由其审视自身行为并提出对操作规则（operating rules）的修订；智能体不能自行批准修订，只有通过有/无该修订的匹配执行对比或前向验证（forward validation）后才进入后续执行，已接受规则可被检索并在新失败暴露局限时再次修订，从而无需重训模型即可跨会话改进。在 4 个开源权重模型、全部 3 个 τ²-bench 领域与 10 个任务的 Terminal-Bench 样本上，16 组配对比较中 PandaProbe 平均分与 pass^4 均高于基线；τ²-bench retail 上 Kimi K2.5 的 pass^4 由 7.9% 升至 21.1%，代价是模型开销为基线的 2.81 倍、单次试验时间中位数增加 7.22 倍。
 
+- **EvoFoundry: Turning Experience into Enterprise Agent Capability**
+  - **作者**：Jielin Qiu, Flora Lan, Zhepeng Cen, Wenting Zhao, Liangwei Yang, Junming Yin, Cheng Qian, Heng Wang, Weizhi Zhang, Roshan Ram, Akshara Prabhakar, Honglu Zhou, Shelby Heinecke, Silvio Savarese, Huan Wang
+  - **来源**：arXiv:2612.06629（v1，2026-12-03）
+  - **链接**：[arXiv:2612.06629](https://arxiv.org/abs/2612.06629) | [PDF](https://arxiv.org/pdf/2612.06629)
+  - **描述**：针对企业级智能体需要从运行中学习、既利用失败改进后续尝试又将累积的经验证经验沉淀为底层模型能力的问题，提出连接两类学习机制的两阶段框架 EvoFoundry：在经验引导执行阶段，于模型参数不变的情况下将失败轨迹及其反馈转化为教训以指导重试；在经验整合阶段，汇集筛选出的经验证成功与纠错轨迹开展批量低秩适配（LoRA），从而在初次尝试即呈现更优行为。在 Terminal-Bench 2.0 的同域单次开发评测（含辅助教训整理与同任务检查点筛选）中，无参数更新的失败引导重试将历史 GPT-5.6-sol 成功率由 76% 提至 86%、GPT-6.1-sol 由 80% 提至 92%；在三个选定 Qwen 检查点上，LoRA 使初始成功率提高 2 至 4 个百分点，与重试结合后取得各模型内最高的 68%、74% 与 56% 成功率。
+
+- **HARNESS-SHIFT: Evidence-Guided Self-Modification of Agent Harnesses Under Workflow Shift**
+  - **作者**：Muralidhar Kurni, Ramesh Krishnamaneni
+  - **来源**：arXiv:2612.06385（v1，2026-12-03）
+  - **链接**：[arXiv:2612.06385](https://arxiv.org/abs/2612.06385) | [PDF](https://arxiv.org/pdf/2612.06385)
+  - **描述**：针对自演化智能体修改 LLM scaffolding（harness）后虽能通过回归测试却在分布偏移下产生不同决策的问题，提出用于修订 LLM 智能体决策规则的 HARNESS-SHIFT 流程；该方法在可行编辑存在分歧的输入上采集结果，并以原始策略作为回退保存编辑共识，同时刻画诊断查询的可辨识边界并用分歧输入比例约束准确率变化。在 24 个模拟情境（其中 19 个目标唯一可辨识）中，符号决策树与本地语言模型分别用 54 和 59 个标注恢复了全部 19 个与 13 个目标；在报销、贷款与工单日志的离线回放中，该方法用 6 个定向标注修正了 4,324 条国际测试前缀中的 10 例 Request Payment 漏报并完整保留 9,576 条国内预测，在两项工单任务上较被动采样分别提升 3.99 与 0.33 个百分点（较小增益的 95% 置信区间包含零），从而将诊断选样的作用与策略保护及早期标注的效应区分开来。
+
 - **SpatialDarwin: Harness Evolution for Spatial Reasoning**
   - **作者**：Shwetha Ram, Fabian Caba Heilbron, Pankaj Nathani
   - **来源**：arXiv:2612.04338（v1，2026-12-02）
@@ -115,9 +349,9 @@
   - **链接**：[arXiv:2612.03276](https://arxiv.org/abs/2612.03276) | [PDF](https://arxiv.org/pdf/2612.03276)
   - **描述**：针对环境与任务变化后已存经验可能失效、且经验之间相互依赖需协同修订的问题，提出具身智能体自改进框架 EmbodiEvo，以组合式经验图（Compositional Experience Graph）显式表示经验及其关系：状态锚定的经验组合（State-Grounded Experience Composition）检索连接当前与目标状态的路径以跨任务组合经验，联合经验演化（Joint Experience Evolution）则依据执行轨迹与使用反馈在考虑依赖的前提下同时更新经验与关系。EmbodiEvo 持续提升留出任务成功率，在 EB-Habitat、EB-ALFRED 与 EmbodiedCLBench 上分别超过最强基线 9.0%、5.7% 与 10.0%。
 
-- **From Self-Correction to Self-Evolution: Agentic Test-Time Learning for Mathematical Reasoning**
+- **Learning Reusable Skills from Self-Correction for Mathematical Reasoning**
   - **作者**：Rui Zou, Yutao Zhu, Mengqi Wei, Ji-Rong Wen
-  - **来源**：arXiv:2612.03069（v1，2026-12-02）
+  - **来源**：arXiv:2612.03069（v3，2026-12-08）
   - **链接**：[arXiv:2612.03069](https://arxiv.org/abs/2612.03069) | [PDF](https://arxiv.org/pdf/2612.03069)
   - **描述**：针对如何将自我纠错（self-correction）经验沉淀为可复用技能以支持数学推理的问题，提出智能体测试时学习（agentic test-time learning）框架 SC2SE，在冻结模型参数且无需真值答案的条件下，由解题、逐步纠错、技能演化与角色校准四个智能体从自身验证与修订经验中蒸馏技能（skill），形成“纠错→技能积累→技能辅助作答→再纠错”的测试时自演化循环。在 4 个主流 LLM 与 5 个公开数学数据集的同池评测中，技能辅助的初始答案平均准确率高于所比较的 RSI 基线，进一步纠错后平均准确率比基线中最高者提升 14.3 个百分点。
 
@@ -357,8 +591,8 @@
 
 - **MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution**
   - **作者**：Litong Liu, Tianxin Wei, Yuanchen Bei, Sikai Cheng, Xuying Ning, Zihao Li, Zhining Liu, Jiaru Zou, Haonan Wang, Zhenrui Yue, Dongqi Fu, Jianhui Sun, Haixu Ma, Yao Zhang, Qifei Wang, Ruiyi Li, Serena Li, Xiangjun Fan, Bo Peng, Weiwei Li, Lizhu Zhang
-  - **来源**：arXiv:2611.36706（v1，2026-11-26）
-  - **链接**：[arXiv:2611.36706](https://arxiv.org/abs/2611.36706) | [PDF](https://arxiv.org/pdf/2611.36706)
+  - **来源**：arXiv:2611.36706（v2，2026-12-07）
+  - **链接**：[arXiv:2611.36706](https://arxiv.org/abs/2611.36706) | [PDF](https://arxiv.org/pdf/2611.36706) | [官方代码](https://github.com/Litong-Liu/MemRSI)
   - **描述**：针对基于强化学习（RL）的个性化记忆管理策略多依赖预先固定的 harness，难以适配策略提升后不断变化的残余失效模式与学习需求的问题，提出 MemRSI 框架：构建包含结构化记忆库（Memory Bank）、经验证操作、源证据与结果反馈的多模态记忆环境，结合 SFT 与状态条件 GRPO（SC-GRPO）初始化记忆管理器，并通过递归策略-Harness 演化（Recursive Policy-Harness Evolution）令管理器自诊断失败、修订 harness 并仅在后续学习提升记忆效用时保留更新。在 3 个主要多模态长程对话记忆基准上较最强受控基线将平均 judge 分提升 8.6 分，仅在 Mem-Gallery 训练的策略无需适配即可在全部 7 个未见评测设定中超越未训练管理器（最高提升 11.3 分），且增益覆盖 4B、9B、27B 记忆管理器及 GPT、Claude 等多样化回答模型。
 
 - **Reinforcement Building: Toward Self-Improving Harnesses for Defensive Software Security Agents**
@@ -397,9 +631,9 @@
   - **链接**：[arXiv:2611.34675](https://arxiv.org/abs/2611.34675) | [PDF](https://arxiv.org/pdf/2611.34675) | [项目页](https://kaiknower.github.io/RoboEvo2/)
   - **描述**：针对视觉-语言-动作（VLA）策略在陌生环境中常需额外人工演示、而推理智能体反复思考与修复开销过高的问题，提出递归 harness-策略协同演化框架 RoboEvo²；其在策略到 harness（P2H）阶段依据策略失败引导编码智能体搜索 Code、Code+ICL 与 Code+Policy 路径并将验证方案沉淀为可复用技能、路由策略与经验记忆，在 harness 到策略（H2P）阶段结合验证轨迹监督训练与反事实偏好蒸馏（Counterfactual Preference Distillation, CPD）强化策略，从而闭环反哺后续搜索。在无需额外人工演示的条件下，RoboEvo² 将 LIBERO-PRO 上的独立策略成功率从 11.0% 提升至 84.1%、混合成功率从 30.4% 提升至 90.5%，在 RoboTwin C2R 上取得类似收益并降低智能体成本，在 Unitree G1-D 上达到 95.0% 混合成功率并验证了自主任务习得与跨具身 harness 迁移。
 
-- **HoMe: Toward Practical Harness Optimization of Memory Systems for AI Assistants**
+- **HoMe: Toward Practical Harness Optimization of Memory Systems for Personal Assistants**
   - **作者**：Yifei Xu, Li Yu, Zhaoyang Liu, Ce Wang, Sen Huang, Yanyan Shen, Yun Lin, Linpeng Huang, Hong Mei
-  - **来源**：arXiv:2611.34624（v1，2026-11-25）
+  - **来源**：arXiv:2611.34624（v2，2026-12-07）
   - **链接**：[arXiv:2611.34624](https://arxiv.org/abs/2611.34624) | [PDF](https://arxiv.org/pdf/2611.34624) | [官方代码](https://github.com/agentscope-ai/ReMe)
   - **描述**：针对长周期 AI 助手记忆系统的 harness（涵盖记忆构建、维护、检索与回答生成的代码、prompt 与配置）优化高度依赖人工、且无约束编辑难以保证结构性改进的问题，提出评估驱动的迭代优化框架 HoMe；其结合会话级记忆版本管理与执行轨迹跨样本定位共性失败机制及对应组件，通过候选门控（candidate gating）促进早期结构探索，并借助冒烟测试（smoke tests）、自适应采样与已构建记忆复用降低评估成本。基于开源记忆系统 ReMe 在 LongMemEval-S 和 BEAM 上验证，在初始全量评估后每个基准仅需 6 次正式候选评估，即可发现端到端任务表现优于原强基线 harness 且查询阶段 token 消耗大幅减少的方案。
 
@@ -465,9 +699,27 @@
 
 - **RESET: One Demonstration, One Verified World, Self-Improved Skills Across Embodiments**
   - **作者**：Zheng Sun, Zhuo Li, Zhihao Li, Hengyi Sim, Ge Wang, Ziyue Zhu, Mingkai Jia, Fei Chen
-  - **来源**：arXiv:2611.31894（v2，2026-11-25）
-  - **链接**：[arXiv:2611.31894](https://arxiv.org/abs/2611.31894) | [PDF](https://arxiv.org/pdf/2611.31894)
+  - **来源**：arXiv:2611.31894（v3，2026-12-07）
+  - **链接**：[arXiv:2611.31894](https://arxiv.org/abs/2611.31894) | [PDF](https://arxiv.org/pdf/2611.31894) | [项目页](https://zainzh.github.io/RESET/)
   - **描述**：针对真实机器人操作缺少真值成功判定器与可重置练习环境、限制编码智能体自改进的问题，提出基于单次真实演示的跨具身技能自改进框架 RESET；其从单条演示中重建富接触仿真世界并导出冻结只读成功判据（Rebuild），通过开环回放与轮廓一致性校验世界保真度（Examine），依据节点级失败证据演化模块化白盒任务图与技能代码（Self-improve），以零运行时 LLM 调用将冻结代码部署至真机（Execute），并无需新演示即可将已验证世界与判据迁移至未见构型机器人（Transfer）。在 8 项单演示重建任务上，RESET 在未见仿真布局中取得 97% 平均成功率（零样本代码 27%、单任务微调 pi0.5 为 31%、Diffusion Policy 为 50%），使 3 台异构机器人零目标演示习得技能（相似机械臂直接复用 95% 技能函数），并在 4 台真机的 280 次试验中达到 80% 成功率。
+
+- **Recursive Collective Intelligence: Emergence on an Equal-Budget Ladder in Multi-Agent LLM Systems**
+  - **作者**：Lixuan He, Shengqu Cai, Fang Wu, Shikang Zheng, Liwei Jiang, Manling Li, Yi Ma, Li Fei-Fei, Leonidas Guibas, Gordon Wetzstein, Yejin Choi, Yining Hong
+  - **来源**：arXiv:2611.32606（v1，2026-11-24）
+  - **链接**：[arXiv:2611.32606](https://arxiv.org/abs/2611.32606) | [PDF](https://arxiv.org/pdf/2611.32606)
+  - **描述**：针对多智能体 LLM 评测普遍忽视额外计算开销、难以区分交互增益与简单多采样投票，以及群体能否基于自身产出实现代际自我提升的问题，提出等预算阶梯（equal-budget ladder）评测框架，在单智能体、等算力多数投票与等算力 pass@n 三个层级上评估群体表现，并据此定义无需教师或外部标注即可在等成本下提升下一代能力的递归集体智能（RCI）。研究表明，跨智能体传递分散事实可在三种模型规模下使群体超越 pass@n（27B 规模提升约三分之一）；同构 27B 智能体会自发形成枢纽结构并将准确率提高 18 个百分点，将其组织形式写入 prompt 后在描述性对比中以不足一半的 token 预算即可达到第 3 层级；在无标注递归自进化中，9B 模型第二代已超越 pass@n 及基座轮次训练对照组，在 PlanBench、HiddenBench 与 Hanabi 的未见问题上可持续 4 至 6 代逐代提升。
+
+- **Evolve to Learn: Gradient-aligned experience evolution for model self-improvement**
+  - **作者**：Haoyuan Li, Gangyi Zhang, Dong Wang, Yang Liu, Daoxuan Liu, Jiancan Wu, Shiu-hong Kao, Wu Liu, Yicong Li, Yongdong Zhang
+  - **来源**：arXiv:2611.32390（v1，2026-11-24）
+  - **链接**：[arXiv:2611.32390](https://arxiv.org/abs/2611.32390) | [PDF](https://arxiv.org/pdf/2611.32390)
+  - **描述**：针对自演化语言模型难以将测试时交互、反思与 prompt 优化所得经验有效内化为模型参数，且现有 on-policy self-distillation（OPSD）默认测试时有效经验均值得学习、忽视其可能带来有限甚至有害训练信号的问题，作者跨多任务与多反思模型系统分析多样化变异经验，发现基于梯度的对齐度比即时测试时性能提升更能可靠指示下游蒸馏收益。基于此，提出自演化框架 E2L，依据估计的训练效用迭代生成、评估并蒸馏经验，从而打通经验生成与参数学习之间的闭环，使智能体能够自主产出适配自我改进的经验。
+
+- **AGL-SKILL: Coding Harnesses as Agentic Optimizers**
+  - **作者**：Ryan Tsui, Yuge Zhang, Yuqing Yang
+  - **来源**：arXiv:2611.31794（v1，2026-11-24）
+  - **链接**：[arXiv:2611.31794](https://arxiv.org/abs/2611.31794) | [PDF](https://arxiv.org/pdf/2611.31794) | [官方仓库（Agent Lightning skill）](https://github.com/microsoft/agent-lightning)
+  - **描述**：针对当前 skill（可复用的工作流、代码与 prompt）优化多依赖人工编写、单次生成或外部评分驱动搜索迭代微调的问题，AGL-SKILL 探索直接将编程智能体及其 coding harness 本身作为 agentic optimizer 来优化作为可编辑文本表面的 skill；只需提供用于衡量的评测指标，智能体即可在无额外引导的情况下自主改进任务相关上下文并调优自身行为。在五个 benchmark 上的评测表明，无引导的编程智能体能够显著提升全部目标任务的表现，并超越已发表的 skill 优化方法，验证了智能体自主承担此类优化工作的能力。
 
 - **Self-Upgrading Embodied Agents**
   - **作者**：Jiajun Fan, Neil He, Qinglong Zheng, Changyi Yang, Tong Wei, Andy Mao, Zetian Li, Chaoran Cheng, Hui Ren, Ruihan Guo, Xianrui Zhong, Xizheng Yu, Jingyuan Li, Xi Zhu, Kaiqu Liang, Chang Xu, Zun Qian, Zidi Xiong, Yuezhu Zhao, Xu Huang, Ge Liu
@@ -769,6 +1021,12 @@
   - **链接**：[arXiv:2611.10787](https://arxiv.org/abs/2611.10787) | [PDF](https://arxiv.org/pdf/2611.10787)
   - **描述**：针对递归自我改进中贪心门控易因验证集噪声误纳劣质更新而导致性能退化的问题，提出具备统计理论保证的演化门控框架 TRUST；通过引入在线多重假设检验并结合大语言模型分析历史上下文以动态调控置信阈值，在 HotpotQA、DROP 和 APPS 等 benchmark 上将劣质更新的平均采纳率从贪心策略的 45.59% 显著降至 2.78%。
 
+- **SWO: Structured Workflow Optimization for Self-Improving AI Agents**
+  - **作者**：Yun-Yun Tsai, Renjie Li, Ming Yin, Xuyang Zhao, Duo Ding, Junfeng Yang
+  - **来源**：arXiv:2612.06334（v1，2026-11-06）
+  - **链接**：[arXiv:2612.06334](https://arxiv.org/abs/2612.06334) | [PDF](https://arxiv.org/pdf/2612.06334)
+  - **描述**：针对复杂 AI 智能体工作流在可靠部署中仍需大量人工排查失败根因、修改组件并反复重评的问题，提出评测驱动的迭代自我改进框架 SWO（Structured Workflow Optimization）；该方法为 meta-optimizer 提供三类结构化上下文——结构化失败证据、覆盖 prompt、工具、工作流 scaffolding 与可执行代码的显式可编辑面表示，以及记录历史干预与结果的跨迭代优化记忆，从而辅助诊断根因、选择恰当干预面并避免冗余或退化更新。在 tau-bench 系列 benchmark 与 VitaBench 上，SWO 均稳定提升任务成功率并优于无约束的原生智能体自优化，在 tau-bench 系列上最高实现 21.0 分的 Pass^1 提升、在 VitaBench 上提升 6.7 分，同时将优化阶段的 token 消耗分别降低约 17.4% 与 27.3%。
+
 - **When the Critic Falls Behind: Co-Evolving Rubrics and Harnesses for Continual Agent Self-Improvement**
   - **作者**：Hao Chen, Yukun Yan, Ziyu Han, Ye He, Chuanzhe Guo, Shangzhan Li, Qi Shi, Qingfu Zhu, Maosong Sun, Wanxiang Che
   - **来源**：arXiv:2610.36826（v1，2026-10-27）
@@ -800,6 +1058,54 @@
   - **描述**：针对多数自我改进系统仅优化答案或固定元层级（meta-level）的问题，提出保持元操作 $\Omega$ 固定并对其输入进行递归的 Meta$^n$，通过反复作用于自身产物，读取下层求解栈的轨迹与代码，并将下一层生成为策略性预处理与可调用 helper 库。其递归深度由收敛性自适应决定并利用演化归档搜索层链，在两款基座模型上的 8 个基准族中均超越先前的自我改进智能体（在 ARC-AGI-2 上是唯一得分大于零的方法），且随着层深增加自然涌现出不同的分工角色。
 
 ## 评测与基准 (Benchmarks & Evaluations)
+
+- **RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research**
+  - **作者**：Xinyu Ye, Kaiwen Xiong, Haoqin Tu, Siwei Han, Haonian Ji, Junlin Chen, Meng Chen, Jianwen Chen, Shi Qiu, Wenhao Zheng, Zhaoyang Wang, Huichi Zhou, Sicong Jiang, Haoting Zhang, Jiaqi Liu, Xingbo Du, Yanqing Liu, Nuo Yi, Peng Xia, Xiaoke Huang, Lei Cai, Fang Wu, Zijun Wang, Juncheng Wu, Siyu Lin, Yixuan Wang, Yiyang Zhou, Brian R. Bartoldson, Mingyu Chen, Sasha Cui, Haoyue Dai, Daize Dong, Jiawen Du, Zhenbang Du, Ansel Kaplan Erol, Shicheng Fan, Yangzhenyu Gao, Yifeng Guan, Qijun Han, Yuwei Han, Jinghai He, Thorben Jansen, Nanshan Jia, Yingxin Jia, Yanqiong Jiang, Bhavya Kailkhura, Chenxin Li, Hangqi Li, Jiahan Li, Kaican Li, Shangzhe Li, Yiyao Li, Yuchen Li, Zhi Li, Zhixu Li, Zhongzhi Li, Zongxia Li, Yuanze Lin, Yue Liu, Zhiwei Liu, Mengyao Lu, Yifan Lu, Nanqing Luo, Satya Sai Srinath Namburi GNVV, Junzhi Ning, Peizhi Niu, Mika Okamoto, Shu Pu, Tianhao Qi, Sucheng Ren, Chandan Singh, Haoran Sun, Jiankai Sun, Yehui Tang, Bo Wang, Chao Wang, Feng Wang, Jiayu Wang, Kangrui Wang, Tianfu Wang, Yuhan Wang, Dongxia Wu, Huaijin Wu, Xiyang Wu, Renqiu Xia, Zhiqiu Xia, Weihang Xiao, Hao Xiong, Xinyu Yang, Yaolong Yu, Long Yuan, Kaide Zeng, Congyu Zhang, Rongzhi Zhang, Tiezheng Zhang, Yuhui Zhang, Zhixian Zhang, Zongzheng Zhang, Bingchen Zhao, Haoyu Zhao, Yusheng Zhao, Jie Zhu, Rojin Ziaei, Meng Fang, Jingshen Wang, Zilong Zheng, Yu An, Hector Liu, Jiawei Zhou, Yuejiang Liu, Weitong Zhang, Xiao Wang, Ying Wei, Yao Lu, Tong Xie, Sheng Wang, Dongruo Zhou, Ningyu Zhang, Jiaheng Zhang, Manling Li, Linjie Li, Zhen-Yu Zhang, Calvin Xiao, Huan-ang Gao, Patrick Diamond, Jianqing Fan, Peter Glynn, Yun Li, Tengyu Ma, Yejin Choi, David Pennock, Jun Wang, Lei Xing, Alan Yuille, James Zou, Chaithanya Bandi, Vincent Sunn Chen, Steven Dillmann, Zhen Dong, Yuyin Zhou, Junchi Yan, Hongyi Wang, Linjun Zhang, Zeyu Zheng, Cihang Xie, Huaxiu Yao
+  - **来源**：arXiv:2612.12838（v1，2026-12-08）
+  - **链接**：[arXiv:2612.12838](https://arxiv.org/abs/2612.12838) | [PDF](https://arxiv.org/pdf/2612.12838) | [项目页](https://rsi-exam.ai) | [官方仓库](https://github.com/aiming-lab/RSI-Exam)
+  - **描述**：针对现有评测多关注智能体能否按规范完成任务，却难以衡量其长时间自主研究循环对已有可用方法的改进是否真正泛化至未见输入的问题，构建涵盖六大领域共 80 项可执行研究任务（35 项公开、45 项私有）的评测基准 RSI-Exam 1.0；任务由 50 家机构逾 130 位领域专家贡献并经四阶段审核，智能体拥有最长 12 小时在可见输入上借助自检改进基线方法，随后由独立 verifier 在隐藏输入上单次执行评分（基线 0 分、参考解 60 分、合理上限 100 分）。在 19 个 model-harness 系统评测中，最强的 GPT-6.2 Astra with Codex 平均得分为 48.7 分（满分 100），仍有较大提升空间；所有系统在隐藏输入上的得分均低于可见输入（其中 Claude 系列降幅最小），且更强系统即便从现有最强提交出发仍能继续改进多项任务，而较弱系统则罕有突破。
+
+- **DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?**
+  - **作者**：Dongyang Fan, Alex Gronskiy, JP Vasseur, Besmira Nushi
+  - **来源**：arXiv:2612.10884（v1，2026-12-07）
+  - **链接**：[arXiv:2612.10884](https://arxiv.org/abs/2612.10884) | [PDF](https://arxiv.org/pdf/2612.10884)
+  - **描述**：针对智能体在超长周期任务流中能否可靠地从历史经验学习的评测空白，构建包含六个超长周期任务套件的评测基准 DejaVuBench，覆盖数据科学、金融与 API 工作流、运维工单、算法优化及软件工程，并重点考察两类经验迁移：单次运行处理 6–35M 新 token（远超 1M 上下文窗口）且伴随中途策略变更与无关干扰的持续学习，以及同一任务反复尝试下的自我改进。在九个前沿闭源与开源权重模型上对比上下文学习与外部记忆系统后发现，现有记忆机制在长任务流中并不可靠，不同随机种子下留存经验的差异会导致持续的成功率分化；外部记忆虽能降低探索成本却无法稳定提升任务成功率，且基于记忆的自我改进并不稳定优于独立采样，其收益取决于模型能力以及 verifier 反馈的详尽程度与频率。
+
+- **RSI4S-Bench: Benchmarking Recursive Self-Improvement for Science**
+  - **作者**：Munan Ning, Yuwei Niu, Hao Li, Jiayu Yao, Kunpeng Ning, Meng Cao, Yuyang Liu, Yonghong Tian, Li Yuan
+  - **来源**：arXiv:2612.10785（v1，2026-12-07）
+  - **链接**：[arXiv:2612.10785](https://arxiv.org/abs/2612.10785) | [PDF](https://arxiv.org/pdf/2612.10785) | [官方代码](https://github.com/PKU-YuanGroup/RSI4S)
+  - **描述**：针对现有递归自我改进（RSI）评测多固定智能体设计或局限于机器学习与机器人领域、难以衡量长周期科学研究中 RSI 能力的问题，构建覆盖五大科学领域共 48 个研究项目的评测基准 RSI4S-Bench；智能体在共享预算下从有限数据起步，动态请求标注或实验并迭代改进研究程序，基准以 Meta Agent 作为自改进器分三层评估：固定 Meta Agent 改进研究程序（L3）、允许 Meta Agent 自我修改（L4）及将演化后智能体迁移至新任务（L5）。在七个 LLM（三闭源、四开源权重）上的评测显示，Gemini-4-Argon 在 L3 与 L4 领先（L3 胜率份额达 86%，开源权重模型最高为 52%），Qwen4-Max 在医学领域与 L5 居首；但无论强弱模型，L4 自我修改均未相对 L3 带来净增益，L5 迁移仅在 42 项下游对比中改进 22 项（Gemini-4-Argon 仅 6 中 1），表明做好研究与改进研究方式属于不同能力。
+
+- **e2RUA: Evaluating and Evolving Vision-Language Robot-Use Agents**
+  - **作者**：Bohua Zhang, Weimin Ouyang, Yi Zhang, Xiaobao Wei, Jiajun Cao, Kai Tang, Jixian Wu, Jing Xie, Ziyi Wang, Zhimo Song, Tinghao Wang, Zhiyuan Qin, Yong Dai, Jingming Zhang, Shiji Zhou, Fangyuan Zhao, Xiaozhu Ju, Jian Tang, Shanghang Zhang
+  - **来源**：arXiv:2612.10501（v1，2026-12-07）
+  - **链接**：[arXiv:2612.10501](https://arxiv.org/abs/2612.10501) | [PDF](https://arxiv.org/pdf/2612.10501) | [项目页](https://bbbbhua1.github.io/e2RUA-page/) | [官方代码](https://github.com/roboquiz/roboquiz)
+  - **描述**：针对视觉语言模型（VLM）驱动机器人控制时现有评测多孤立考察视觉问答或仅以端到端成功率概括感知、推理与控制的问题，提出面向 VLM 机器人控制的评测基准与智能体评估演化框架 e2RUA，覆盖分布内、视觉、语义、行为偏移及失败恢复下的 24 项双臂操作任务；该框架以统一协议将任务对齐的视觉问答与在线执行交错结合，同步衡量感知、任务理解、规划、状态追踪与动作执行，并在固定执行器与协议的条件下，由 agentic evaluator 依据能力画像与执行轨迹闭环修订执行 harness。对五个 VLM 的评测表明模型理解远强于执行（基础感知、理解与规划全对的回合仍会失败，准确 2D 指向难以转化为可抓取的 3D 定位）；经五轮演化，三个执行器的任务进度提升 13.8–18.9 分、成功率从 0% 提至 11–19%，最终 harness 亦能泛化提升未参与优化的任务表现。
+
+- **HER-Bench: Can Agents Build and Evolve a Research Agent Harness?**
+  - **作者**：Haolun Li, Peixuan Han, Jiaxuan You
+  - **来源**：arXiv:2612.09903（v1，2026-12-06）
+  - **链接**：[arXiv:2612.09903](https://arxiv.org/abs/2612.09903) | [PDF](https://arxiv.org/pdf/2612.09903)
+  - **描述**：针对 LLM 智能体能否从零构建并持续演化驱动另一智能体执行科研任务的 harness 缺乏系统评测的问题，构建面向科研 harness 演化的评测基准 HER-Bench；该基准基于 37 篇附带公开代码的 ICLR 2025 论文重构出 164 项任务，覆盖文献综述、构想与假设生成、CPU 实验与论文撰写，要求 builder 智能体在不接触具体任务的情况下依据规范编写 executor harness，并利用开发集评测记录多轮迭代与自选最优版本，再以基于规则的确定性文件检查结合融合私密参考证据与任务细则的 LLM 评判器在跨论文留出集上评分。对七个处于原生 harness 中的 builder 评测表明，各 builder 自选版本在留出集上均优于初始版本，平均分从 0.54 提升至 2.08（满分 4 分），论文同时刻画了 executor harness 的质量-成本 Pareto 前沿并分析了演化策略。
+
+- **GameRecon: Benchmarking and Advancing Interactive World Reconstruction through Recursive Self-Improvement**
+  - **作者**：Hongmin Zhan, Fanrui Zhang, Guoxin Wang, Yunwei Jiang, Sizhuo Zhou, Tianqi You, Jiawei Liu, Zheng-Jun Zha, Kaipeng Zhang
+  - **来源**：arXiv:2612.08539（v1，2026-12-05）
+  - **链接**：[arXiv:2612.08539](https://arxiv.org/abs/2612.08539) | [PDF](https://arxiv.org/pdf/2612.08539) | [官方仓库](https://github.com/learnmorezhan/GameRecon)
+  - **描述**：针对交互式世界重建需同时还原视觉呈现与动作驱动的复杂动力学机制、且缺乏细粒度评测与自我改进方法的问题，构建包含 32 款浏览器、Three.js 与 Godot 游戏的评测基准 GameRecon-Bench，要求多模态智能体在无源码访问与固定时间预算下通过统一动作-观测接口探索参考游戏并重建可离线运行的复刻版本；同时提出基于游戏语义树的功能感知评测框架，从 Intrinsic Logic 与 External Rendering 两个维度输出功能级反馈。对 10 组 model-harness 配置的评测显示，游戏进程与结果重建较会话控制与恢复更具挑战（均分分别为 47.50 与 60.03）；据此提出无需更新模型权重的双环递归自我改进框架 ReconEvolve-rsi，联合演化探索构建策略及其生成机制，在 8 款留出游戏上相对初始智能体将 Intrinsic Logic 与 External Rendering 得分分别提升 17.62 与 31.45 分，并优于等时长对照组。
+
+- **What Carries Forward After Failure? Budgeted Recursive Self-Improvement in Embodied Agents**
+  - **作者**：Hanbo Ma, Xuanlu Zhao, Zezhi Tang, Zhongguo Li, Zhengtao Ding
+  - **来源**：arXiv:2612.08379（v1，2026-12-04）
+  - **链接**：[arXiv:2612.08379](https://arxiv.org/abs/2612.08379) | [PDF](https://arxiv.org/pdf/2612.08379)
+  - **描述**：针对具身智能体在预算受限的递归自我改进（RSI）中失败后究竟何种修订能够有效迁移与留存、以及修复成本与时机难以追踪的问题，构建面向迁移与 skill 留存的配对评测基准 EmbRSI-Bench 及过程评测体系，并提出共享的 Precondition-and-Goal Repair（PGR）与结合当前任务修复、选择性诊断及持久更新的 PRISM-RSI 框架。在 EmbRSI-Bench 上，四种适配器在 15,750 个检查点-任务对中的 2,064 对存在分歧；在跨 15 个检查点的 5,400 个匹配留出规划上，PGR 在不增加额外模型调用的情况下将严格成功率提升 15.02 个百分点；匹配续写实验揭示了紧预算下付费诊断的开销以及后期难以获得差异化改进者的瓶颈；在带缓存验证与即时提议的脚本化工作单元中，优先执行可行的执行器编辑在相同获取门控下可多完成 29 项任务并节省 316 步环境交互。
+
+- **Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents**
+  - **作者**：Akhil Kasturi, Sahil Sen, Elias Lumer, Vamse Kumar Subbiah
+  - **来源**：arXiv:2612.08318（v1，2026-12-04）
+  - **链接**：[arXiv:2612.08318](https://arxiv.org/abs/2612.08318) | [PDF](https://arxiv.org/pdf/2612.08318)
+  - **描述**：针对现有评测多从较合理的初始 skill 出发、难以厘清 agentic search 对编程智能体 skill 优化真实贡献的问题，本文在四项 SkillsBench 任务（其中三项含留出测试）的 375 次运行中，从空白 skill 或植入错误规则/指令的 skill 出发，使用 GPT-5.5 系统对比三类 agentic optimizer（无引导搜索、教师引导的 OPSD 与学习式编辑选择）、两种简单重写器及无 skill 智能体。结果显示，两种简单重写器生成的 skill 在留出测试中分别取得 93% 与 83% 通过率，且在 95% 受影响运行中清除了错误规则；而三类 agentic optimizer 均仅达 53% 通过率，错误规则清除率至多 50%，其中 OPSD 单次运行耗时 28.1 分钟（无引导搜索为 11.1 分钟）却未带来额外通过。此外，无 skill 智能体通过率高达 97%（GPT-5.5、GPT-6 Sol 与 GPT-6 Astra 解决四项原任务中的三项，GPT-5.1 通过率为 15%），建议在采用 agentic search 前优先评估无 skill 与简单重写基线并报告其通过率与成本。
 
 - **Waiting for Gödel: Do Self-Improving Agents Improve at Improving?**
   - **作者**：Anja Surina, Thomas Foster, Louis Kirsch, Edward Hughes
