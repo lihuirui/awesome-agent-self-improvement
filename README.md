@@ -17,6 +17,12 @@
 
 ## 自动验证器生成 (Verifier Generation)
 
+- **Paper2ALE: Synthesizing Verifiable Long-Horizon Agents' Last Exam-Style Tasks from Research Papers**
+  - **作者**：Ruihua Luo, Yuan Guo, Jiaxuan Li, Yilong Chen, Jiani Wu, Jie Xu
+  - **来源**：arXiv:2612.31191（v1，2026-12-18）
+  - **链接**：[arXiv:2612.31191](https://arxiv.org/abs/2612.31191) | [PDF](https://arxiv.org/pdf/2612.31191) | [官方代码](https://github.com/ruihuabunny/ALE-factory)
+  - **描述**：针对 Agents' Last Exam（ALE）在真实专家级工作流上评测 AI agent、但任务构造依赖专家而难以扩展的问题，提出 AI agent 系统 Paper2ALE，从研究论文、代码与数据自动生成可验证的长周期科学任务。Paper2ALE 采用多步、多次尝试的方式复现实验，利用执行日志诊断失败，并以已验证的中间结果修复和重试失败步骤；随后基于复现证据构造任务特定 verifier，评估数值精度与协议合规性。在来自九篇数值方法与优化论文的 24 个工作流中，18 个 Paper2ALE 任务直接通过专家审查（独立的 best-of-three 合成为 13 个），另有 4 个在小幅修改后通过。每个任务仅一次 rollout 时，五个前沿 agent 系统中最好的也只通过 22 个任务中的 10 个，并暴露出协议违规、上游错误传播以及推理与执行不一致三类主要科学失败模式。
+
 - **Beyond Fixed Rubrics: An LLM-Written Per-Problem Verifier for Math Diagrams**
   - **作者**：Shahrzad Esmat, Sriram Chakaravarthy, Sanyukta Tuti, Aryan Mistry, Kiran Byadarhaly, Ali Jannesari, Harish Kashyap
   - **来源**：arXiv:2612.28801（v1，2026-12-17）
@@ -72,6 +78,42 @@
   - **描述**：针对自我改进系统中人工编写 verifier 成本高且难以规模化的问题，提出自动生成 verifier 的 harness 工具 Veritas；通过引入证据头（evidence header）、领域规则库及经自我改进循环优化的编写原则，显著提升了生成验证器在多个 benchmark 上与官方判定的一致性。
 
 ## Agent 自我改进与 RSI (Agent Self-Improvement & RSI)
+
+- **Learning Dynamics for Feedback-Aware Recursive Self-Improvement**
+  - **作者**：Xinrui Chen, Feihu Che, Ou Wu, Yi Du
+  - **来源**：arXiv:2612.30693（v1，2026-12-18）
+  - **链接**：[arXiv:2612.30693](https://arxiv.org/abs/2612.30693) | [PDF](https://arxiv.org/pdf/2612.30693)
+  - **描述**：针对语言模型通过反复生成并学习已验证解答来改进、且每轮更新后的 learner 会生成下一轮监督信号的参数级 recursive self-improvement（RSI）循环，指出预算受限的更新选择必须考虑 learner 与其训练材料之间的反馈：即时或共享的材料评估可能漏掉这种反馈，而穷尽评估又会重复训练。提出 PRELUDE，利用 learning dynamics 沿一条共享的参考延续传播 learner 与材料的效应，预测未来性能，并且最多继续一个备选方案。论文证明即使解答全部正确也会出现一阶排序反转，并给出可在显式 softmax self-training 族中认证最优选择的误差界；成本准则刻画了相对穷尽评估的节省。在七个数学推理基准、总计算预算匹配的条件下，相对 Iterative RFT，PRELUDE-RFT 在 Qwen3-4B-Base 与 OLMo-3-7B-Base 上将累计准确率增益（ΣΔ）分别提高 28.37 和 21.98 个百分点；相对 GRPO，PRELUDE-GRPO 分别提高 34.99 和 31.28 个百分点。
+
+- **ManiCycle: Closing the Loop on Policy Self-Improvement with Weight Editing**
+  - **作者**：Guangqi Jiang, Guanxing Qu, Ningyue Wang, Mengyu Chen, Jia Jia, Huazhe Xu, Xueyan Zou
+  - **来源**：arXiv:2612.30834（v1，2026-12-18）
+  - **链接**：[arXiv:2612.30834](https://arxiv.org/abs/2612.30834) | [PDF](https://arxiv.org/pdf/2612.30834) | [项目页](https://manicycle.github.io/) | [官方代码](https://github.com/ManiCycle/manicycle)
+  - **描述**：针对可靠操作策略的开发依赖人工收集示范、重置场景和诊断部署失败的问题，提出 ManiCycle，在完成任务与工位配置后自主运行这一循环。coding agent 开发任务与重置程序，收集经过验证的示范并训练初始 visuomotor policy；随后根据 rollout 证据在针对性示范上的 fine-tuning 与直接 weight editing 之间做出选择，并在闭环试验中评估所得策略。在 17 个 LIBERO 任务的 held-out 起点上，成功率从初始 ACT（R1）的 64.52% 提升到一次 ManiCycle 更新（R2）后的 79.57% 和两次更新（R3）后的 84.68%，高于使用随机起点示范的 ACT 的 74.19%。在真实硬件上，weight editing 使杯子交接成功率从 15.4% 提升到 76.9%，碗放置从 69.2% 提升到 84.6%；硬币插入在 20、40、60 条示范下分别从 0% 提升到 38.5%、从 53.8% 提升到 92.3%、从 92.3% 提升到 100%。
+
+- **DuetHarness: Bidirectional Policy-Harness Co-Optimization for LLM Agents**
+  - **作者**：Wenxin Xu, Chen Jason Zhang, Xiao-Yong Wei, Yuanfeng Song
+  - **来源**：arXiv:2612.30014（v1，2026-12-18）
+  - **链接**：[arXiv:2612.30014](https://arxiv.org/abs/2612.30014) | [PDF](https://arxiv.org/pdf/2612.30014) | [官方代码](https://github.com/wxxv/DuetHarness)
+  - **描述**：针对 LLM agent 的能力同时取决于 policy 与 harness（调解其与环境交互的可执行运行时），而现有工作要么只优化一侧、要么两侧都更新但学习仍基本是单侧的问题，将二者的交互表述为 common-payoff game：每一方都针对另一方的当前配置进行改进，其理想不动点是 mutual best response，即该博弈的 Nash equilibrium。提出 DuetHarness，以类似近似最优响应步骤的交替学习更新实现这种耦合：冻结 policy 时，editor 根据 rollout feedback 学习修订 harness；固定 harness 时，policy 通过对当前与历史 harness 进行训练来适应它。在三个 agent benchmark、使用 Qwen3.5-9B 的设置下，DuetHarness 稳定优于相应的 vanilla agent 与强基线；消融表明这些收益依赖于交替协同优化，而不只是同时优化两侧。
+
+- **AlphaResearch: A Self-Evolving Agentic Approach for Alpha Mining and Optimization**
+  - **作者**：Zhehao Yin, Yifei Li, Wencheng Wu, Yishuo Zhang, Jie Yan
+  - **来源**：arXiv:2612.30481（v1，2026-12-18）
+  - **链接**：[arXiv:2612.30481](https://arxiv.org/abs/2612.30481) | [PDF](https://arxiv.org/pdf/2612.30481)
+  - **描述**：针对自动 alpha mining 主要关注引导因子搜索方向、却难以系统改进已积累的因子库或演化挖掘方法本身的问题，提出 self-evolving agentic 方法 AlphaResearch，将自动因子发现与反馈引导的因子改进结合起来。第一阶段通过假设生成、因子评估、轨迹演化与知识积累构建 parent-factor library；第二阶段采用 Pairwise Factor Feedback Refinement（PFFR），把重点从因子级选择转向修改级反馈，即生成已有因子的局部修改，并在统一协议下将所得子因子与其父因子相对评估，从而把具体修改与预测性能变化关联起来。成功的修改模式与失败经验被逐步蒸馏为可复用的自然语言 refinement skills，用于指导后续因子优化；基于验证的选择机制在不更新底层语言模型参数的情况下确定最终改进所用的 skill。在中国 A 股市场的 CSI300、CSI500 与 CSI800 股票池上与 16 个基线比较，AlphaResearch 取得最佳整体表现，年化收益分别为 4.87%、10.96% 和 10.21%；消融实验也确认由成对评估与经验积累驱动的 PFFR 在三个股票池上均带来稳定提升。
+
+- **MOFAgent: A Knowledge-Enhanced Self-Evolving Agent for Accelerated Discovery of Metal--Organic Frameworks**
+  - **作者**：Hao Wang, Kehua Feng, Jiyu Cui, Qiang Zhang, Keyan Ding, Huajun Chen
+  - **来源**：arXiv:2612.30384（v1，2026-12-18）
+  - **链接**：[arXiv:2612.30384](https://arxiv.org/abs/2612.30384) | [PDF](https://arxiv.org/pdf/2612.30384)
+  - **描述**：针对金属有机框架（MOF）由多样的金属节点、有机配体与框架拓扑模块化构成、逆向设计空间巨大，而现有 MOF 生成模型依赖训练分布、较少利用显式科学知识、且一次性生成再筛选的流程难以从失败尝试中学习的问题，提出知识增强的 self-evolving agent 框架 MOFAgent。MOFAgent 将 MOF 知识图谱、来自文献的设计规则与历史设计经验纳入基于 LLM 的规划过程，从而提出并验证有领域依据的候选结构；为在有限提案预算下改进搜索，引入 self-evolving feedback loop，根据验证结果、失败日志与性能趋势更新 agent 的设计策略。在三个 CO2 与 H2 吸附设置上，MOFAgent 相对任务对齐的生成基线提高了高性能候选的质量与产出；预算受限的搜索轨迹在 0.5-bar CO2 与 H2 任务上表现尤其突出，而低压 CO2 任务上的竞争仍然更激烈。消融表明显式知识提供了有效的搜索方向，而由结果条件化的 self-evolution 能在证据积累过程中持续带来改进。
+
+- **SOCR: Applying CPU and Cluster Scheduling Strategies to Recursive Self-Improvement Workflow**
+  - **作者**：Yanyu Ren, Xizheng Wang, Li Chen, Dan Li, Zihan Yan, Rui Yan
+  - **来源**：arXiv:2612.30126（v1，2026-12-18）
+  - **链接**：[arXiv:2612.30126](https://arxiv.org/abs/2612.30126) | [PDF](https://arxiv.org/pdf/2612.30126)
+  - **描述**：针对 recursive self-improvement（RSI）agent 通过反复的 serving、sampling、grading、training 与 evaluation 改进模型和 harness，每轮混合 CPU 密集与 GPU 密集阶段并跨迭代复用 serving engine，而在共享集群上多个 agent 会竞争同一批设备的问题，指出其中许多调度问题与经典 CPU 和集群调度相似，包括关键路径优先、公平共享、缓存保留与推测执行。该报告主张，只要把 agent 的计划以细粒度步骤图（称为 μTasks）暴露给调度器，这些策略即可应用于 RSI workflow，同时不限制 agent 如何规划或修改其 workflow。构建小型演示 SOCR，对该图应用若干调度启发式：优先执行能解锁长依赖链的步骤，按阶段租用设备，并尽量保留可复用的 engine 状态。在一个八卡 GPU 节点、四个训练租户的小型离散事件仿真中，相对采用相同阶段租约与 engine 缓存的 first-ready 基线，SOCR 将 makespan 降低 9.7%（1.11× 加速），并将最差租户的 slowdown 降低 9.7%。
 
 - **What to Trust, What to Learn: A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models**
   - **作者**：Ritesh Thawkar, Sara Ghaboura, Omkar Thawakar, Salman Khan, Fahad Shahbaz Khan, Jorma Laaksonen, Rao Muhammad Anwer
@@ -771,8 +813,8 @@
 
 - **Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs**
   - **作者**：Ziming Wang, Jingmin Zhu, Yuheng He, Qingyu Yin, Xiuyu Li
-  - **来源**：arXiv:2611.41181（v1，2026-11-30）
-  - **链接**：[arXiv:2611.41181](https://arxiv.org/abs/2611.41181) | [PDF](https://arxiv.org/pdf/2611.41181)
+  - **来源**：arXiv:2611.41181（v2，2026-12-18）
+  - **链接**：[arXiv:2611.41181](https://arxiv.org/abs/2611.41181) | [PDF](https://arxiv.org/pdf/2611.41181) | [官方代码](https://github.com/ZenAlexa/pay-once-certify-every-round)
   - **描述**：针对自改进程序每轮需在固定任务集上为所有候选及父程序打分、全量评分代价高而小样本决策又易保留错误程序的问题，提出仅读取部分分数表即可裁决一轮的证书 BranchCert，输出 ACCEPT（指定候选达到相对父程序的改进要求）、NONE BETTER 或 UNDECIDED：沿同一随机任务顺序读取所有候选与共享父程序，借助无放回抽样的置信序列（confidence sequence）在任意停止时刻界定两类裁决的错误；第二种形式还复用此前轮次已付费的分数，预先预测每个候选在每个任务上的分差并只检验预测偏差。在 Qwen3.5-9B 改写自身 system prompt 的 6 个已记录循环上，第二种形式平均读取 19.4% 的分数表即裁决每一轮且无错误裁决，而仅以最低/最高值界定未读分数时需 39.9%。
 
 - **Acceptance Rules in Local-First Prompt-Evolution Loops: Permutation Floors, Record Anchors, and Noise Margins**
